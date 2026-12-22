@@ -734,8 +734,19 @@ label.set.mus input::-moz-range-thumb{width:42px;height:42px;border:0;background
 /* низкий экран: встроенный браузер Telegram, айфон с панелями Safari (BUG-033). Высота уходит столу, а не полям */
 .v.tbl.mc-seam #tbl{margin-top:clamp(4px,calc(14px + (100dvh - 664px)*.36),max(72px,calc(19dvh - 80px)))}
 @media (max-height:760px){header{padding:3px 8px}.v.tbl #tableP{padding:5px 12px 8px;gap:3px}#tableP>.hrow,#tableP>.hrow>.handc{height:46px!important}#wheelSide{padding:5px 12px 8px}#book{gap:6px}}
-@media (max-height:640px){header .icon{min-height:36px;padding-top:4px;padding-bottom:4px}.v.tbl.mc-seam #tableP>.mini{margin-right:0;justify-content:space-between}.v.tbl.mc-seam #tableP>.mini .rname{white-space:nowrap;font-size:16px}.v.tbl.mc-seam #tableP>.row:nth-of-type(2){margin-right:0}#bimTblI{display:none}.hdesc{font-size:12.5px;line-height:16px;height:32px}.v.tbl.mc-seam #shelf{width:min(66vw,37dvh);margin-bottom:2px}.v.tbl.mc-seam #wheelBox{width:min(66vw,37dvh);height:min(66vw,37dvh);margin-top:2px}#actions{min-height:54px;padding-top:2px}}
+@media (max-height:640px){header .icon{min-height:36px;padding-top:4px;padding-bottom:4px}.v.tbl.mc-seam #tableP>.mini{margin-right:0;justify-content:space-between}.v.tbl.mc-seam #tableP>.mini .rname{white-space:nowrap;font-size:16px}.v.tbl.mc-seam #tableP>.row:nth-of-type(2){margin-right:0}.hdesc{font-size:12.5px;line-height:16px;height:32px}.v.tbl.mc-seam #shelf{width:min(66vw,37dvh);margin-bottom:2px}.v.tbl.mc-seam #wheelBox{width:min(66vw,37dvh);height:min(66vw,37dvh);margin-top:2px}#actions{min-height:54px;padding-top:2px}}
 @media (max-height:700px){#tut{padding:12px 14px 9px}#tut #tutT{line-height:1.22}#tut .tutR{margin-top:1px}#tut .tutF{--hw:36px;width:36px}}
+/* D-088: стол почти до краёв экрана; на невысоком экране счёт в шапке, описание фишки лежит на нижней раме стола */
+.v.tbl.mc-seam #tbl{margin-left:-9px;margin-right:-9px;width:calc(100% + 18px)}
+body.lo .v.tbl.mc-seam #tbl{margin-top:2px}
+body.lo header .mini{margin:0 auto 0 0;min-width:0;flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:0;overflow:hidden}
+body.lo header .mini .debt{order:-1;margin:0;padding:0;text-align:left;font-size:22px;line-height:1}body.lo header .mini .debt small{font-size:14px}
+body.lo header .mini .rname{font-size:12.5px;line-height:1.08;text-align:left;text-wrap:balance}
+body.lo .v.tbl:not(.ph2) header h1,body.lo .ph2 header .mini{display:none}
+body.lo .v.tbl.mc-seam #tableP>.row:nth-of-type(1){margin-right:0}
+body.lo #tableP>.hrow{order:2}body.lo #tableP>#tact{order:3}
+body.lo #tableP>.hdesc{order:1;height:0;margin:0 8px;padding:0;overflow:visible;position:relative;z-index:3;pointer-events:none}body.lo #tableP>.hdesc>span{position:absolute;left:0;right:0;bottom:2px;padding:2px 8px;font-size:12.5px;line-height:15px;background:var(--paper);border:1.5px solid var(--ink)}
+body.lo.tutL #tact{margin-top:34px}
 </style>
 </head>
 <body>
@@ -756,7 +767,7 @@ label.set.mus input::-moz-range-thumb{width:42px;height:42px;border:0;background
 <div class="info hprev" id="hprev2"></div>
 <div class="bimx" id="bimTop"></div>
 <div class="bimx" id="bimFace"></div>
-<svg id="tbl" viewBox="-40 -40 590 649" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Стол 4 на 4. Нажми на клетку, на ребро между двумя клетками или на угол между четырьмя, чтобы поставить фишку"></svg>
+<svg id="tbl" viewBox="-40 -40 590 649" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Стол 4 на 4. Нажми на клетку, на ребро между двумя клетками или на угол между четырьмя, чтобы поставить фишку"></svg>
 <div class="hrow"><div class="handc" id="tray"></div><button class="bagB" id="bagN">Мешок</button></div><div class="hdesc" id="hdesc"></div>
 <div class="row" id="tact"></div>
 </section>
@@ -1144,7 +1155,7 @@ function drawTable(){
  {const used=Object.values(S.ct||{});const ex=c=>(c.v?` (+${c.v})`:'')+(c.q?` (заряд ${c.q})`:'');
  $('tray').innerHTML=(S.draw||[]).map((c,j)=>{const t=CHIPT[c.t];return`<button class="hk${used.includes(j)?' on':''}${S.hsel===j?' sel':''}${c.broken||c.gone?' brk':''}" data-h="${j}"><i>${IM('chip_'+CHIMG[c.t])}</i><span><b>${t[0]}</b><small>${c.v?'+'+c.v+' · ':''}${c.q?'заряд '+c.q+' · ':''}${t[4]}</small></span></button>`}).join('');
  const sc=S.hsel!==null&&S.draw&&S.draw[S.hsel]?S.draw[S.hsel]:null,fr=S.draw?S.draw.find((c,j)=>!c.broken&&!c.gone&&!used.includes(j)):null,dc=sc||fr;
- $('hdesc').innerHTML=S.phase!=='idle'||!sc?'':`<b>${CHIPT[dc.t][0]}${ex(dc)}.</b> ${CHIPT[dc.t][1]}.`;
+ $('hdesc').innerHTML=S.phase!=='idle'||!sc?'':`<span><b>${CHIPT[dc.t][0]}${ex(dc)}.</b> ${CHIPT[dc.t][1]}.</span>`;
  $('tray').querySelectorAll('.hk').forEach(e=>e.onclick=()=>{const j=+e.dataset.h,c=S.draw[j];if(c.broken||c.gone)return;S.hsel=used.includes(j)?null:j;sndOr('chip_lift','seal');buzz(6);render()});
  $('bagN').textContent=`Мешок ${S.bag?S.bag.length:0} ›`;$('bagN').onclick=()=>{S.bagFrom=null;openSheet('bag')}}
  let best=1;for(let p=0;p<16;p++)best=Math.max(best,tMult(p).m);
@@ -1175,11 +1186,11 @@ function render(){app.classList.toggle('thrown',S.phase!=='idle');if(TUT.cur&&!T
   $('log').innerHTML=S.log.slice(-8).reverse().map(x=>`<div>${x}</div>`).join('');
  markSeal();renderActions();
  document.querySelectorAll('.sw').forEach(b=>b.disabled=S.phase!=='idle'||!!S.mode);
- if(S.bet==='table'){$('rname2').textContent=nm;$('debt2').innerHTML=$('debt').innerHTML;$('pips2').innerHTML=$('pips').innerHTML;$('shift2').textContent=sc.textContent;$('shift2').className=sc.className;drawTable();if(S.net&&S.phase==='idle'&&!S.sheet&&netLinks().length)tut('chain');tutTbl();
+ if(S.bet==='table'){$('rname2').textContent=nm;$('debt2').innerHTML=$('debt').innerHTML;$('pips2').innerHTML=$('pips').innerHTML;$('shift2').textContent=sc.textContent;$('shift2').className=sc.className;dockMini();drawTable();if(S.net&&S.phase==='idle'&&!S.sheet&&netLinks().length)tut('chain');tutTbl();
   $('cover').textContent='';}
 }
 /* на столе ответ на касание виден под рукой, у колеса в рамке */
-function hint(t){$('hint').textContent=t||'';if(t&&S.ph===1&&S.phase==='idle'&&S.bet==='table')$('hdesc').textContent=t}
+function hint(t){$('hint').textContent=t||'';if(t&&S.ph===1&&S.phase==='idle'&&S.bet==='table'){const e=$('hdesc'),x=document.createElement('span');x.textContent=t;e.textContent='';e.append(x)}}
 function renderActions(){
  const a=$('actions');
  if(S.mode==='thick'||S.mode==='paint'||S.mode==='gold'||S.mode==='curse'||S.mode==='notch'){a.innerHTML=`<button class="big alt" disabled>Выбери сектор на колесе</button>`;return}
@@ -1395,7 +1406,7 @@ function sheetSnd(t){amb();if(['settings','help','bag','shelf'].includes(t)||(t=
  if(t==='boss'){sndOr('boss_reveal','stamp');const n='boss_'+S.cond;if(SD[n])sfxIn(900,n,{late:900},()=>S.sheet==='boss')}}
 function closeSheet(){if(TUT.dock)tutDrop();if(!TUT.off)setTimeout(()=>{tutTbl();tutWake(200)},350);talkEnd();S.sheet=null;amb();sheet.hidden=true;sheet.classList.remove('shop');card.classList.remove('camp');S.pick=null;if(backT&&S.phase==='idle')goPhase(1)}
 function offers(){const r=SLT(S.round)===2?STG(S.round):9;if(hp('greed'))return[];if(S.bet!=='table')return r===0?['g:chekan','g:raskol','g:twins']:[];if(r>4)return[];
- if(S.offerAt!==r){const pk=a=>a.length?a.splice(Math.floor(rr('s')*a.length),1)[0]:null,nm=NUMREL.filter(x=>!S.relics.includes(x)),ru=RULEREL.filter(x=>!S.relics.includes(x)&&(!DEADREL.includes(x)||S.bag.some(c=>c.t==='dead'))),ch=spPool(),lv=['straight','split','line','color'];
+ if(S.offerAt!==r){const pk=a=>a.length?a.splice(Math.floor(rr('s')*a.length),1)[0]:null,nm=ez(NUMREL.filter(x=>!S.relics.includes(x)),0),ru=ez(RULEREL.filter(x=>!S.relics.includes(x)&&(!DEADREL.includes(x)||S.bag.some(c=>c.t==='dead'))),0),ch=spPool(),lv=['straight','split','line','color'];
   const pat=[['g','c','u'],['r','c','u'],['r','r','c'],['r','c','u'],['r','c','u']][r];let rk=0;
   S.offer=pat.map(k=>{if(k==='g')return'g:'+pk(Object.keys(GIFTS));if(k==='c')return'c:'+pk(ch);if(k==='u')return'u:'+pk(lv);const x=rk++===0?pk(nm.length?nm:ru):pk(ru.length?ru:nm);return x?'r:'+x:'c:'+pk(ch)});S.offerAt=r}return S.offer}
 function giftInfo(o){const[k,x]=o.split(':');if(k==='g')return{k,x,nm:GIFTS[x][0],art:relArt(x,false,GIFTS[x][0]),badge:'дар',d:GIFTS[x][1]};
@@ -1580,8 +1591,12 @@ function talkScan(){if(!card||!card.querySelector)return;const el=card.querySele
 function takeSrel(x){S.srelDone=1;S.srel=null;SND.stamp();buzz(14);if(!gainRel(x,'start'))return;closeSheet();if(S.draw&&!S.draw.length)openSheet('draw')}
 let TAKEG=null;
 const EARLYXR=['vzdoh','mogila','nadgr','pomin','bhand','kadilo','voron'];
+/* первый забег новичка (D-087): только вещи, чьё описание понятно без нити, полки и Мертвеца. EZ0 для самой первой: ещё без множителя и монет.
+   ez(список, сколько нужно): если простых не хватает, остаётся весь список */
+const EZ0=['girya','luna','klyk','pesok','ponom','svecha','palach'],EZ=EZ0.concat('kinovar','rezets','zaveshch','kopilka','nadgr','pomin','vzdoh','mogila');
+function ez(a,n){if(!S.easy)return a;const L=S.srelDone?EZ:EZ0,e=a.filter(x=>L.includes(x));return e.length>=n?e:a}
 function relPool(){return NUMREL.concat(RULEREL).filter(r=>!EARLYXR.includes(r)&&!S.relics.includes(r)&&RELICS[r]&&(!DEADREL.includes(r)||(S.bag||[]).some(c=>c.t==='dead')))}
-function relPick(n){const a=relPool(),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(rr('s')*a.length),1)[0]);return o}
+function relPick(n){const a=ez(relPool(),n),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(rr('s')*a.length),1)[0]);return o}
 /* ---------- лавка Бима ---------- */
 const SHOP={straight:['Число +1','Фишка на число прибавляет к множителю на 1 больше',3],split:['Ребро +1','Фишка на ребро прибавляет к множителю на 1 больше',3],line:['Угол, ряд, колонка +1','Эти фишки прибавляют к множителю на 1 больше',3],color:['Цвет +1','Фишка на цвет прибавляет к множителю на 1 больше',3],
  thick:['Толстый сектор','Сектор в 1,5 раза шире, и шар чаще в него попадает. Максимум вдвое шире обычного',4],paint:['Перекрасить сектор','Красное в кость или кость в красное',3],notch:['Зарубка','Выбранный сектор: каждый раз, когда шар падает в него, сектор навсегда приносит на 3 синих очка больше',5],gold:['Заточить сектор','Шар в этом секторе приносит на 5 синих очков больше. Один сектор можно точить сколько угодно раз',4],curse:['Проклятый сектор','Шар в этом секторе удваивает весь бросок',6],rel:['Реликвия','',6],pact:['Сделка','',5],swap:['Перестановка','Поменять местами два ненулевых сектора вместе с цветом',3],more:['Лишний бросок','На следующем уровне на один бросок больше',6],fog:['Туман','На первом броске следующего уровня шар упадёт только в половину чисел. Остальные Бим затемнит на столе',3],whisper:['Шёпот','На первом броске следующего уровня одно из трёх чисел выпадает вчетверо чаще. Бим отметит их на столе',2],ball:['Шар','',5],omen:['Знамение','На первом броске следующего уровня не выпадут 4 числа. Бим перечеркнёт их на столе',3],bagchip:['Фишка в мешок','',4],pack:['Набор','',4],clean:['Вычистить гниль','Убрать из мешка одну гнилую фишку',3],ward:['Оберег','Мешок рвётся при гнили на 1 больше',6],cull:['Выбросить простую','Убрать из мешка одну простую фишку: особые будут попадаться чаще',2],nudge:['Запасной сдвиг','Один раз сдвинуть шар на соседний сектор, когда захочешь. Держать можно один',2]};
@@ -1590,11 +1605,11 @@ const CATN={pack:['Наборы','открываешь и берёшь одно 
 function packOpts(p){const pk=a=>a.splice(Math.floor(rr('s')*a.length),1)[0];
  if(p==='chips'){const a=spPool();return[pk(a),pk(a),pk(a)]}
  if(p==='wheel'){const a=['thick','paint','gold','swap','curse'];return[pk(a),pk(a),pk(a)]}
- const rareOk=rr('s')<.35,hasDead=S.bag.some(c=>c.t==='dead');const a=Object.keys(RELICS).filter(r=>!S.relics.includes(r)&&(!RARE.includes(r)||rareOk)&&(r!=='vsevedenie'||rr('s')<.4)&&(!DEADREL.includes(r)||hasDead));const o=[];while(o.length<3&&a.length)o.push(pk(a));return o}
+ const rareOk=rr('s')<.35,hasDead=S.bag.some(c=>c.t==='dead');const a=ez(Object.keys(RELICS).filter(r=>!S.relics.includes(r)&&(!RARE.includes(r)||rareOk)&&(r!=='vsevedenie'||rr('s')<.4)&&(!DEADREL.includes(r)||hasDead)),3);const o=[];while(o.length<3&&a.length)o.push(pk(a));return o}
 const KEEPROT=3;/* столько гнилых всегда остаётся в мешке: без них пропадает риск вытягивания (D-052) */
 function stockRoll(){const pick=a=>a.splice(Math.floor(rr('s')*a.length),1)[0];const lv=['straight','split','line','color'],wh=['thick','paint','gold','swap','curse','notch'];
  const out=[pick(lv),pick(wh),'pack:chips',rr('s')<.5?'pack:rel':'pack:wheel'];if(S.bag&&S.bag.filter(c=>c.t==='rot').length>KEEPROT)out.splice(2,0,'clean');const pf=SLT(S.round)===2?Object.keys(PACTS).filter(x=>!S.pacts.includes(x)):[];{const pc=[];if(!S.moreL)pc.push('more');if(!S.extra)pc.push('nudge');if(!S.omenN)pc.push('omen');if(!S.fogN)pc.push('fog');if(!S.whN)pc.push('whisper');while(pc.length>2)pc.splice(Math.floor(rr('s')*pc.length),1);out.push(...pc)}{const bl=Object.keys(BALLS).filter(b=>b!=='bone'&&b!==S.ball);out.splice(2,0,'ball:'+bl[Math.floor(rr('s')*bl.length)])}
- return out.map(k=>{if(k.startsWith('pack:'))return{k:'pack',p:k.slice(5),sold:false};if(k.startsWith('ball:'))return{k:'ball',b:k.slice(5),sold:false};if(k==='bagchip')return{k,t:spOne(),sold:false};if(k!=='rel')return{k,sold:false};const rareOk=rr('s')<.2,hasDead=S.bag&&S.bag.some(c=>c.t==='dead');const free=Object.keys(RELICS).filter(r=>!S.relics.includes(r)&&(!RARE.includes(r)||rareOk)&&(r!=='vsevedenie'||rr('s')<.4)&&(!DEADREL.includes(r)||hasDead)&&'r:'+r!==S.took&&!(S.offer||[]).includes('r:'+r));return free.length?{k,r:free[Math.floor(rr('s')*free.length)],sold:false}:null}).filter(Boolean).concat(pf.length?[{k:'pact',p:pf[Math.floor(rr('s')*pf.length)],sold:false}]:[])}
+ return out.map(k=>{if(k.startsWith('pack:'))return{k:'pack',p:k.slice(5),sold:false};if(k.startsWith('ball:'))return{k:'ball',b:k.slice(5),sold:false};if(k==='bagchip')return{k,t:spOne(),sold:false};if(k!=='rel')return{k,sold:false};const rareOk=rr('s')<.2,hasDead=S.bag&&S.bag.some(c=>c.t==='dead');const free=ez(Object.keys(RELICS).filter(r=>!S.relics.includes(r)&&(!RARE.includes(r)||rareOk)&&(r!=='vsevedenie'||rr('s')<.4)&&(!DEADREL.includes(r)||hasDead)&&'r:'+r!==S.took&&!(S.offer||[]).includes('r:'+r)),1);return free.length?{k,r:free[Math.floor(rr('s')*free.length)],sold:false}:null}).filter(Boolean).concat(pf.length?[{k:'pact',p:pf[Math.floor(rr('s')*pf.length)],sold:false}]:[])}
 const PACKS={chips:['Мешочек фишек','Три особые фишки, одну кладёшь в мешок',4,'◎'],rel:['Свёрток реликвий','Три реликвии, одну забираешь',7,'✦'],wheel:['Ларец колеса','Три улучшения колеса, одно применяешь сразу',4,'◔']};
 function price(it){return it.k==='pack'?PACKS[it.p][2]:SHOP[it.k][2]}
 function buy(n){const it=S.stock[n];if(!it||it.sold||S.coins<price(it))return;S.coins-=price(it);it.sold=true;if(S.sheet!=='deal')sndOr('shop_buy','stamp');buzz(14);
@@ -1639,7 +1654,7 @@ function confirmChekan(){S.sel.forEach(i=>S.nums[i]=7);S.mode=null;S.sel=[];if(S
 function confirmSwap(){const[a,b]=S.sel;[S.nums[a],S.nums[b]]=[S.nums[b],S.nums[a]];[S.cols[a],S.cols[b]]=[S.cols[b],S.cols[a]];[S.wid[a],S.wid[b]]=[S.wid[b],S.wid[a]];S.gold=S.gold.map(g=>g===a?b:g===b?a:g);if(S.notch){const na=S.notch[a],nb=S.notch[b];delete S.notch[a];delete S.notch[b];if(nb!==undefined)S.notch[a]=nb;if(na!==undefined)S.notch[b]=na}if(S.curse)S.curse=S.curse.map(g=>g===a?b:g===b?a:g);if(S.swapSrc==='free')S.swapDone=true;S.mode=null;S.sel=[];sndOr('wheel_carve','shift');drawWheel();render();openCamp()}
 function newRun(seed){closeSheet();dropSave();S=fresh(S);initSeed(seed);S.conds=rollConds();S.cond=S.conds[0]||'norm';S.runT0=Date.now();setMode();drawHand();nodeLive();W=0;ballRad=[];drawWheel();applyOrient();render();goPhase(1);hint(introHint());$('calc').textContent='';bimCls('');openMap('start')}
 /* с карты или сразу после поражения: стартовая реликвия, мешок, стол */
-function runGo(){/* D-083: первый уровень новичка без жара, хватает и остальных уроков */if(nov()&&S.round===0&&!(S.st&&S.st.throws)){S.nohot=1;S.hot=[];render()}if(S.bet==='table'&&!S.srelDone){openSheet('srel');return}if(S.draw&&!S.draw.length)openSheet('draw')}
+function runGo(){/* D-083: первый уровень новичка без жара, хватает и остальных уроков */if(nov()&&S.round===0&&!(S.st&&S.st.throws)){S.nohot=1;S.easy=1;S.hot=[];render()}if(S.bet==='table'&&!S.srelDone){openSheet('srel');return}if(S.draw&&!S.draw.length)openSheet('draw')}
 /* ---------- chrome ---------- */
 function setMode(){CHIP3_AT=S.c3;DT.forEach((d,i)=>d[1]=Math.round(STB[STG(i)]*SLM[SLT(i)]*(S.over?OVS[STG(i)]:1)*(STG(i)<=1&&S.conds&&(S.conds[i]==='gate'||S.conds[i]==='rat')?EASYB:1)*(STG(i)<=1&&S.bet==='table'&&!S.over?EARLYX:1)/10)*10);if(S.bet==='table'&&S.round===0&&S.c3===0)S.cap=3;DEBTS=S.bet==='table'?DT:DG;if(S.bet==='table')S.seal='T';else if(S.seal==='T')S.seal='R'}
 function introHint(){if(S.net)return'Потяни колесо и отпусти.';return S.bet==='table'?`Поставь ${S.cap===3?'три фишки':'две фишки'} на полотно и набери ${DEBTS[0][1]} за три запуска. Ноль в раскладе заменяет любое число.`:'Набери 40 за три запуска. Красное даёт вдвое больше.'}
@@ -1657,7 +1672,7 @@ function bimMove(c){[$('bimBig'),$('bimFrt')].forEach(e=>{if(!e||!e.classList)re
 function bimHa(ms){bimFace('laugh');const w=$('wheelBox'),n=Math.floor(ms/230),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still)for(let k=1;k<n;k++){FACE.t.push(setTimeout(()=>w.classList.remove('fLaugh'),k*230-70),setTimeout(()=>w.classList.add('fLaugh'),k*230))}FACE.t.push(setTimeout(()=>bimFace(''),ms))}
 function drawBims(){$('bimBig').innerHTML=bimArt()}
 let BIMM='';/* у каждого выражения своя линия локтей */const BTB={jump:[168,-287,350],sad:[128,-352,430],'':[128,-338,430]},bimTblB=()=>{const b=BTB[BIMM]||BTB[''];return`x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[2]*5/6}"`};/* места над столом мало: Бим выглядывает уменьшенным, справа от счёта */
-function bimFit(){const i=$('bimTblI'),T=$('tbl');if(!i||!T.getScreenCTM)return;const M=T.getScreenCTM(),b=BTB[BIMM]||BTB[''];if(!M||!M.d)return;const h=document.querySelector('header').getBoundingClientRect().bottom,k=Math.max(.3,Math.min(1,(M.f-40*M.d-h-2)/((-b[1]-40)*M.d))),w=b[2]*k;i.setAttribute('x',k<1?Math.max(b[0],545-w):b[0]);i.setAttribute('y',-40+(b[1]+40)*k);i.setAttribute('width',w);i.setAttribute('height',w*5/6)}
+function bimFit(){const i=$('bimTblI'),T=$('tbl');if(!i||!T.getScreenCTM)return;const M=T.getScreenCTM(),b=BTB[BIMM]||BTB[''];if(!M||!M.d)return;const h=document.querySelector('header').getBoundingClientRect().bottom,k=Math.max(.01,Math.min(1,(M.f-40*M.d-h-2)/((-b[1]-40)*M.d))),w=b[2]*k;i.setAttribute('x',k<1?Math.max(b[0],545-w):b[0]);i.setAttribute('y',-40+(b[1]+40)*k);i.setAttribute('width',w);i.setAttribute('height',w*5/6);i.style.display=k<.3?'none':''}
 if(typeof addEventListener==='function')addEventListener('resize',()=>requestAnimationFrame(bimFit));
 const bimTblSrc=()=>`art/bim_table_${BIMM==='jump'?'laugh':BIMM==='sad'?'sad':'neutral'}.webp`;
 function bimCls(c){BIMM=c||'';const ti=document.getElementById('bimTblI');if(ti){ti.setAttribute('href',bimTblSrc());const b=BTB[BIMM]||BTB[''];ti.setAttribute('x',b[0]);ti.setAttribute('y',b[1]);ti.setAttribute('width',b[2]);ti.setAttribute('height',b[2]*5/6);bimFit()}['bim','bimTop','bimFace','bimBig','bimSeam'].forEach(id=>{const e=$(id);if(!e)return;if(id==='bim')e.className=c;else e.className='bimx'+(c?' '+c:'')});const fr=document.getElementById('bimFrt');if(fr)fr.setAttribute('class',c||'');if(c==='sad'){bimFace('sad')}else if(c!=='jump')bimFace('')}
@@ -1864,6 +1879,9 @@ function wareHtml(it,k){const d=SHOP[it.k],c=CAT[it.k],dis=it.sold||S.coins<pric
  if(it.k==='ball'){const bb=BALLS[it.b];return`<button class="ware w2${it.sold?' sold':''}" data-n="${k}" ${dis}><span class="ic">${IM('ball_'+BALLIMG[it.b])}</span><span class="tx">${tag}<b>${bb[0]} шар</b><span>${it.sold?'Куплено':bb[1]}</span></span></button>`}
  if(c==='wheel')return`<button class="ware w2${it.sold?' sold':''}" data-n="${k}" ${dis}><span class="ic">${IM(WHEELIMG[it.k])}</span><span class="tx">${tag}<b>${d[0]}</b><span>${it.sold?'Куплено':WSHORT[it.k]}</span></span></button>`;
  return`<button class="ware w2${it.sold?' sold':''}" data-n="${k}" ${dis}><span class="ic">${IM(POCKIMG[it.k])}</span><span class="tx">${tag}<b>${d[0]}</b><span>${it.sold?'Куплено':WSHORT[it.k]}</span></span></button>`}
+/* экран до 800 px высотой (айфон с панелями браузера): счёт стола переезжает в шапку вместо названия игры. body.tutL: первый уровень новичка, под рукой оставлено место для панели Бима */
+function dockMini(){const m=$('rname2').parentNode,h=document.querySelector('header'),lo=S.bet==='table'&&innerHeight<=800&&!app.classList.contains('h');document.body.classList.toggle('lo',lo);document.body.classList.toggle('tutL',lo&&!TUT.off&&S.round===0&&!TUT.seen.shop);const to=lo?h:$('tableP');if(m.parentNode!==to){to.insertBefore(m,to.firstChild);requestAnimationFrame(bimFit)}}
+if(typeof addEventListener==='function')addEventListener('resize',()=>{if(S)dockMini()});
 function applyOrient(){const o=S.orient,land=o==='h'||(o==='auto'&&innerWidth>innerHeight);app.className=(land?'h':'v')+(S.bet==='table'?' tbl mc-'+S.mc:'')+(S.ph===2?' ph2':'');$('oA').setAttribute('aria-pressed',o==='auto');$('oV').setAttribute('aria-pressed',o==='v');$('oH').setAttribute('aria-pressed',o==='h')}
 (()=>{let sx=null,sy=0;const st=$('stage');st.addEventListener('pointerdown',e=>{if(e.target.closest('#wheel'))return;sx=e.clientX;sy=e.clientY});st.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(S.bet!=='table'||!app.classList.contains('v')||Math.abs(dx)<60||Math.abs(dy)>50)return;if(dx<0&&S.ph===1)goPhase(2);else if(dx>0&&S.ph===2&&S.phase==='idle')goPhase(1)})})();
 $('oA').onclick=()=>{S.orient='auto';applyOrient()};$('oV').onclick=()=>{S.orient='v';applyOrient()};$('oH').onclick=()=>{S.orient='h';applyOrient()};
