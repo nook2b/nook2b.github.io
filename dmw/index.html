@@ -501,7 +501,7 @@ header{border-bottom-width:2px;padding:5px 8px}header h1{font-size:16px}
 .cineSc{padding:0;position:relative;overflow:hidden}.introP{width:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);animation:inP .9s ease-out}
 @keyframes inP{from{opacity:0;transform:scale(1.06)}}
 .introP.knock{animation:inP .5s ease-out,knk .5s .55s 2}@keyframes knk{0%,100%{translate:0 0}25%{translate:0 -7px}45%{translate:2px 3px}70%{translate:-2px -2px}}
-.introB{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;width:84px;margin-left:-42px;transform-origin:52% 4%;animation:swing 1.8s ease-in-out infinite}
+.introB{z-index:2;position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;width:84px;margin-left:-42px;transform-origin:52% 4%;animation:swing 1.8s ease-in-out infinite}
 .cineSkip{border-radius:0}.cine.lit,.cine{background:#15110d}
 /* карта */
 .mapC{position:relative;flex:1 0 auto;display:flex;justify-content:center}.mapC svg{width:100%;height:auto;max-height:none;display:block;border:2px solid var(--ink)}
@@ -731,6 +731,11 @@ label.set.mus input::-moz-range-thumb{width:42px;height:42px;border:0;background
 @media (max-height:700px){.bossN{font-size:27px}.bossC .bossR{font-size:14px;padding:9px 14px;line-height:1.25}.bossT{font-size:12px;line-height:1.2}.bossC .bossW .sayW{--hw:40px}.bossC .sayW .say{font-size:14px;min-height:40px;padding:6px 11px}}
 @media (max-height:760px){.camp .hC~.sumG{gap:0 14px;margin:0}.camp .hC~.sumG div{flex-direction:row;justify-content:space-between;align-items:baseline;border:0;border-bottom:1px solid rgba(21,17,13,.28);padding:4px 0}.camp .hC~.sumG b{font-size:13px;text-align:right}}
 @media (max-height:600px){.ttlSub{display:none}.card .big small{margin-top:0;line-height:1.1}.card .big:has(small){min-height:56px;padding-top:7px;padding-bottom:8px}.card .big.alt:has(small){min-height:52px;padding-top:5px;padding-bottom:6px}}
+/* низкий экран: встроенный браузер Telegram, айфон с панелями Safari (BUG-033). Высота уходит столу, а не полям */
+.v.tbl.mc-seam #tbl{margin-top:clamp(4px,calc(14px + (100dvh - 664px)*.36),max(72px,calc(19dvh - 80px)))}
+@media (max-height:760px){header{padding:3px 8px}.v.tbl #tableP{padding:5px 12px 8px;gap:3px}#tableP>.hrow,#tableP>.hrow>.handc{height:46px!important}#wheelSide{padding:5px 12px 8px}#book{gap:6px}}
+@media (max-height:640px){header .icon{min-height:36px;padding-top:4px;padding-bottom:4px}.v.tbl.mc-seam #tableP>.mini{margin-right:0;justify-content:space-between}.v.tbl.mc-seam #tableP>.mini .rname{white-space:nowrap;font-size:16px}.v.tbl.mc-seam #tableP>.row:nth-of-type(2){margin-right:0}#bimTblI{display:none}.hdesc{font-size:12.5px;line-height:16px;height:32px}.v.tbl.mc-seam #shelf{width:min(66vw,37dvh);margin-bottom:2px}.v.tbl.mc-seam #wheelBox{width:min(66vw,37dvh);height:min(66vw,37dvh);margin-top:2px}#actions{min-height:54px;padding-top:2px}}
+@media (max-height:700px){#tut{padding:12px 14px 9px}#tut #tutT{line-height:1.22}#tut .tutR{margin-top:1px}#tut .tutF{--hw:36px;width:36px}}
 </style>
 </head>
 <body>
@@ -846,7 +851,7 @@ let COLDK='';
 function coolOn(id){return liveT()&&S.cond!=='puppet'&&S.prevIds&&S.prevIds.includes(id)&&ctT(id)!=='nail'}
 function boardOn(b){return !!(S.boards&&S.boards.length&&b.k!=='color'&&b.n.some(c=>S.boards.includes(c)))}
 function liveL(id){const h=hotOn(BETS[id]),c=coolOn(id);return h&&c?'на жаре, на старом месте':h?'на жаре':c?'на старом месте':''}
-function rollHot(){if(!liveT()){S.hot=[];return}const pool=[...Array(16).keys()].filter(c=>!(S.boards||[]).includes(c));S.hot=[];while(S.hot.length<2){const c=pool[Math.floor(rr('m')*pool.length)];if(!S.hot.includes(c))S.hot.push(c)}}
+function rollHot(){if(!liveT()){S.hot=[];return}const pool=[...Array(16).keys()].filter(c=>!(S.boards||[]).includes(c));S.hot=[];while(S.hot.length<2){const c=pool[Math.floor(rr('m')*pool.length)];if(!S.hot.includes(c))S.hot.push(c)}if(S.nohot&&S.round===0)S.hot=[]}
 function nodeLive(){S.prevIds=[];S.boards=[];S.tn=null;S.digRow=null;if(!liveT()){S.hot=[];return}
  if(S.cond==='board'){const pool=[...Array(16).keys()].filter(c=>!CENTER.includes(c)),k=STG(S.round)===0?1:2;while(S.boards.length<k){const c=pool[Math.floor(rr('m')*pool.length)];if(!S.boards.includes(c))S.boards.push(c)}}
  if(S.cond==='dig'){S.tn=[...Array(16).keys()];S.digRow=Math.floor(rr('m')*4)}
@@ -967,7 +972,7 @@ function bestShift(pos,seal){let b=null;pos.forEach((p,i)=>{for(const d of[1,-1]
 function expr(s){const parts=s.t.length>1?'('+s.t.map(x=>x.split(' ')[0]).join(' + ')+')':s.t[0];return parts+' × '+fxFmt(s.m)+' = '+s.total}
 function maxPer(seal){let tot=0;const k=S.gift==='twins'?2:1;for(let i=0;i<k;i++){let m=0;for(let p=0;p<16;p++)m=Math.max(m,soul(p,seal,i===0).total);tot+=m}return tot}
 /* ---------- audio & haptics ---------- */
-function ac(){if(!S.sound)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state!=='running'&&!document.hidden)AC.resume();return AC}
+function ac(){if(!S.sound)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.onstatechange=()=>{if(AC.state==='running')musTick()}}catch(e){return null}}if(AC.state!=='running'&&!document.hidden)AC.resume();return AC}
 function tone(f,d,type,vol,when,slide){const a=ac();if(!a)return;const t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(vol||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,f,q,vol,when){const a=ac();if(!a)return;const t=a.currentTime+(when||0),n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**2;const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();s.buffer=b;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q||1;g.gain.value=vol||.3;s.connect(bp).connect(g).connect(a.destination);s.start(t)}
 /* ---------- звук: файлы snd/*.mp3, таблица событий в dmw/audio/game-20261222/EVENTS.md ---------- */
@@ -986,7 +991,7 @@ function sxDec(f){if(SX.dec[f])return SX.dec[f];if(!AC)return sxGet(f);return SX
 function sxPump(){while(SX.busy<4&&SX.q.length){SX.busy++;sxDec(SX.q.shift()).then(()=>{SX.busy--;sxPump()})}}
 function sxFiles(n){return SD[n][1].map(v=>n+'_'+v)}
 /* касание открывает звук; дальше файлы догружаются по очереди, первыми те, что нужны раньше */
-function sxOpen(){if(!S.sound||typeof fetch!=='function')return;const a=ac();if(!a)return;sxBus();if(!SX.on){SX.on=true;SX.q=[...SXORD,...Object.keys(SD).filter(n=>!SXORD.includes(n))].flatMap(sxFiles);sxPump()}amb()}
+function sxOpen(){if(!S.sound||typeof fetch!=='function')return;const a=ac();if(!a)return;sxBus();if(!SX.on){SX.on=true;SX.q=[...SXORD,...Object.keys(SD).filter(n=>!SXORD.includes(n))].flatMap(sxFiles);let go=0;const pump=()=>{if(!go){go=1;sxPump()}};musEarly().then(pump);setTimeout(pump,15000)}amb()}
 /* играет событие; false, если звука нет и нужен запасной */
 function sfx(n,o){o=o||{};const d=SD[n];if(!d||!S.sound||(typeof document!=='undefined'&&document.hidden))return!!d;if(!AC)return false;const t=sxNow();
  if(t-(SX.last[n]||-1e9)<(o.min||28))return true;
@@ -1011,7 +1016,7 @@ function amb(){musTick()}/* фоновые петли убраны (22.12), вм
 const MUS={title:[.17,22.9571,'title_calm'],run_a:[.18,22.9576,'run_mystic'],run_b:[.34,22.9672,'run_funeral'],shop:[.15,22.9571,'shop_calm'],boss:[.39,22.9597,'boss_calm'],judge:[.39,22.9534,'judge_calm'],lose:[.42,0,'lose_calm'],win:[.31,0,'win_calm']};
 /* петля делится на 16 долей для смены темы: при 84 ударах это полтакта (1,43 с), поэтому музыка не отстаёт от экрана */
 const musBar=n=>MUS[n]&&MUS[n][1]?(MUS[n][1]-.1)/16:0;
-const MU={cur:'',want:'',n:[],raw:{},buf:{},ord:[],tm:0,vol:35,dk:{},t0:0,id:0};
+const MU={cur:'',want:'',n:[],raw:{},buf:{},ord:[],tm:0,vol:35,dk:{},t0:0,id:0,at:0};
 /* 22.12 громкость по умолчанию 35 вместо 70 (тише на 9,6 дБ). Старое сохранённое значение берём, только если оно ещё тише */
 try{const g=k=>parseInt(localStorage.getItem(k)),v=g('dmw_mus2'),o=g('dmw_mus');if(v>=0&&v<=100)MU.vol=v;else if(o>=0&&o<35)MU.vol=o}catch(e){}
 /* 70 на ползунке это громкость из таблицы звуков */
@@ -1025,11 +1030,15 @@ function musWant(){const t=S.sheet,run=()=>S.cond==='judge'?'judge':BOSS[S.cond]
  if(S.phase==='lost')return'';return run()}
 /* экраны открываются и закрываются подряд, поэтому решаем через мгновение */
 function musTick(){if(!AC||typeof fetch!=='function')return;clearTimeout(MU.tm);MU.tm=setTimeout(musGo,140)}
-function musGo(){if(!AC||!S)return;if(!S.sound||!MU.vol){musStop(.15);MU.want='';return}if(document.hidden)return;const w=musWant();if(w===null||w===MU.want)return;MU.want=w;const id=++MU.id;
+function musGo(){if(!AC||!S)return;if(!S.sound||!MU.vol){musStop(.15);MU.want='';return}if(document.hidden||AC.state!=='running')return;const w=musWant();if(w===null)return;
+ /* тему ждали, а она так и не зазвучала: пробуем ещё раз */if(w===MU.want){if(!w||MU.n.length||w==='win'||w==='lose'||sxNow()-MU.at<8000)return;delete MU.buf[w]}MU.want=w;MU.at=sxNow();const id=++MU.id;
  if(!w){musStop(.3);return}
  const go=b=>{if(!b||MU.id!==id||!S.sound||document.hidden){if(MU.id===id)MU.want=MU.cur;return}const B=MUS[w][1]?musBar(MU.cur):0,wait=B?(B-((AC.currentTime-MU.t0)%B))*1000:0;setTimeout(()=>{if(MU.id===id&&S.sound&&!document.hidden)musPlay(w,b);else if(MU.id===id)MU.want=''},wait>B*950?0:wait)};
  if(w==='lose'||w==='win')musStop(.3);musBuf(w).then(go)}
 function musRaw(n){return MU.raw[n]||(MU.raw[n]=fetch('mus/mus_'+(MUS[n][2]||n)+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null).then(b=>{if(!b)delete MU.raw[n];return b}))}
+/* музыка нужна с первого касания, а мелких звуков сотня: титул и первую тему забега качаем раньше них (BUG-031) */
+function musEarly(){return S.sound&&MU.vol&&typeof fetch==='function'?musRaw('title').then(()=>musRaw(S.round%2?'run_b':'run_a')).catch(()=>null):Promise.resolve()}
+if(typeof addEventListener==='function')addEventListener('load',()=>{try{musEarly()}catch(e){}});
 /* раскодированная тема занимает около 10 МБ, держим не больше трёх */
 function musBuf(n){MU.ord=MU.ord.filter(x=>x!==n).concat(n);while(MU.ord.length>3){const o=MU.ord.shift();if(o!==MU.cur)delete MU.buf[o]}
  return MU.buf[n]||(MU.buf[n]=musRaw(n).then(b=>b?new Promise(ok=>AC.decodeAudioData(b.slice(0),ok,()=>ok(null))):null).then(b=>{if(!b)delete MU.buf[n];return b}))}
@@ -1044,7 +1053,8 @@ function setMus(v){MU.vol=v;try{localStorage.setItem('dmw_mus2',v)}catch(e){}if(
 function sxHush(){Object.keys(SX.loop).forEach(n=>sxCut(n,.05));Object.values(SX.live).forEach(L=>L.forEach(x=>{if(!x.end)try{x.g.gain.setTargetAtTime(0,AC.currentTime,.012);x.s.stop(AC.currentTime+.06)}catch(e){}}));musStop(.05);MU.want='';MU.id++}
 function setSound(v){S.sound=v;if(v){sxOpen();sfx('ui_tap',{late:900})}else if(AC)sxHush()}
 if(typeof document!=='undefined'&&document.addEventListener){
- ['pointerdown','touchend','keydown'].forEach(e=>document.addEventListener(e,()=>{if(S)sxOpen()},{capture:true,passive:true}));
+ /* касание пальцем iOS засчитывает только в конце (touchend), поэтому pointerdown слушаем лишь от мыши */
+ ['pointerdown','touchend','click','keydown'].forEach(e=>document.addEventListener(e,v=>{if(S&&!(e==='pointerdown'&&v.pointerType!=='mouse'))sxOpen()},{capture:true,passive:true}));
  document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){sxHush();setTimeout(()=>{if(document.hidden)AC.suspend()},90)}else if(S.sound){const r=AC.resume();if(r&&r.then)r.then(()=>{Object.keys(SX.want).forEach(n=>loopOn(n,.4));musTick()}).catch(()=>{})}});
  /* кнопка, у которой нет своего звука, щёлкает */
  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b&&!b.disabled&&sxNow()-SX.hit>70)sfx('ui_tap')});
@@ -1105,12 +1115,15 @@ function drawTable(){
  for(let n=0;n<16;n++){const nb=TN(n),x=(n%4)*100,y=(n>>2)*100,c=numCol(nb),f=c==='R'?'url(#ttexR)':c==='B'?'url(#ttexB)':'url(#ttexZ)',ink=c==='B'?'var(--ink)':'#fff';
   let cov=false,m=1;if(S.net){const tm=tMult(S.nums.indexOf(nb)>=0?S.nums.indexOf(nb):0);cov=tm.hit>0;m=tm.m}else S.chips.forEach(id=>{const b=BETS[id];if(b.k==='color'?c===b.c:b.n.includes(n)){cov=true;m+=bonus(b)*(markOn(b)?2:1)}});
   h+=`<rect class="tc" x="${x}" y="${y}" width="100" height="100" fill="${f}"></rect><rect x="${x}" y="${y}" width="100" height="100" fill="none" stroke="#15110d" stroke-width="2.5" pointer-events="none"></rect>`;
-  const busy=S.chips.includes('s'+n)||(S.net&&n===S.soul)||(S.boards&&S.boards.includes(n));h+=`<image href="art/ic_sign_${c==='R'?'cross':c==='B'?'drop':'ring'}.webp" x="${x+5}" y="${y+76}" width="19" height="19" opacity=".9" pointer-events="none"></image>`;
+  const busy=S.chips.includes('s'+n)||(S.net&&n===S.soul)||(S.boards&&S.boards.includes(n))||!!S.omenX&&S.omenX.some(i=>S.nums[i]===nb);h+=`<image href="art/ic_sign_${c==='R'?'cross':c==='B'?'drop':'ring'}.webp" x="${x+5}" y="${y+76}" width="19" height="19" opacity=".9" pointer-events="none"></image>`;
   const numT=busy?`<text class="tn" x="${x+18}" y="${y+22}" text-anchor="middle" dominant-baseline="central" fill="${ink}" stroke="${c==='R'?'#8e1d11':c==='B'?'#f4efe4':'#15110d'}" stroke-width="5" paint-order="stroke" style="font-size:25px">${nb}</text>`:'';if(!busy)h+=`<text class="tn" x="${x+50}" y="${y+54}" text-anchor="middle" dominant-baseline="central" fill="${ink}">${nb}</text>`;
   if(S.net&&n===S.soul)h+=`<g pointer-events="none" class="soulG"><circle cx="${x+50}" cy="${y+50}" r="30" fill="var(--soul)" opacity=".35" filter="url(#tglow)"></circle><image href="art/ic_soul.webp" x="${x+20}" y="${y+12}" width="62" height="62"></image><text x="${x+50}" y="${y+88}" text-anchor="middle" fill="${ink}" stroke="${c==='R'?'#8e1d11':c==='B'?'#f4efe4':'#15110d'}" stroke-width="4" paint-order="stroke" style="font:800 14px 'DMW Text',sans-serif">душа +${soulB()}</text></g>`;
   if(!S.net&&S.bet==='table'&&n===S.mark)h+=`<g pointer-events="none" class="markG"><circle cx="${x+22}" cy="${y+22}" r="15" fill="#f4efe4" stroke="var(--ink)" stroke-width="2"></circle><text x="${x+22}" y="${y+23}" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" style="font:900 15px 'DMW Head',Georgia,serif">Б</text><text x="${x+50}" y="${y+86}" text-anchor="middle" fill="${ink}" style="font:800 12px 'DMW Text',sans-serif">бонус ×2</text></g>`;
   if(cov)h+=`<rect x="${x+4}" y="${y+4}" width="92" height="92" fill="none" stroke="${c==='R'?'#fff':'var(--red)'}" stroke-width="4" stroke-dasharray="10 6" pointer-events="none"></rect><text class="tm" x="${x+92}" y="${y+20}" text-anchor="end" fill="${ink}">×${fxFmt(m)}</text>`;
   if(liveT()&&S.hot&&S.hot.includes(n))h+=`<g pointer-events="none" class="heatG"><image href="art/tbl_hot.webp" x="${x-1}" y="${y-1}" width="102" height="102"></image><text x="${x+95}" y="${y+91}" text-anchor="end" fill="#f4efe4" stroke="#15110d" stroke-width="3" paint-order="stroke" style="font:800 13px 'DMW Text',sans-serif">жар ×1,25</text></g>`;
+  if(S.omenX||S.pw||S.pmk){const sc=S.nums.map((v,i)=>v===nb?i:-1).filter(i=>i>=0),om=i=>!!S.omenX&&S.omenX.includes(i),fg=i=>!!S.pw&&S.pw[i]===0;
+   if(sc.length&&sc.every(i=>om(i)||fg(i)))h+=`<g pointer-events="none" class="deadG"><rect x="${x+1}" y="${y+1}" width="98" height="98" fill="#15110d" opacity=".62"></rect>${sc.every(om)?[['#15110d',11],['#efe5cf',5]].map(([q,w])=>`<path d="M${x+20} ${y+20}L${x+80} ${y+80}M${x+80} ${y+20}L${x+20} ${y+80}" fill="none" stroke="${q}" stroke-width="${w}" stroke-linecap="round"></path>`).join(''):''}</g>`;
+   else if(S.pmk&&sc.some(i=>S.pmk.includes(i)))late+=`<g pointer-events="none" class="whisG"><circle cx="${x+50}" cy="${y+15}" r="14" fill="#f4efe4" stroke="#15110d" stroke-width="2.5"></circle><text x="${x+50}" y="${y+16}" text-anchor="middle" dominant-baseline="central" fill="#15110d" style="font:900 19px 'DMW Text',sans-serif">?</text></g>`}
   if(S.boards&&S.boards.includes(n))h+=`<g pointer-events="none" class="boardG"><rect x="${x}" y="${y}" width="100" height="100" fill="#15110d" opacity=".45"></rect><image href="art/tbl_boarded.webp" x="${x+3}" y="${y+3}" width="94" height="94"></image></g>`;if(busy)late+=numT}
  if(liveT()&&S.cond==='dig'&&S.digRow!==null){const ry=S.digRow*100;h+=`<g pointer-events="none" class="digG"><rect x="3" y="${ry+3}" width="394" height="94" fill="none" stroke="#d8341c" stroke-width="5" stroke-dasharray="14 8" rx="4"></rect><text x="396" y="${ry-6}" text-anchor="end" fill="#d8341c" stroke="#f4efe4" stroke-width="4" paint-order="stroke" style="font:800 14px 'DMW Text',sans-serif">ряд ползёт →</text></g>`}
  for(let r=0;r<4;r++)h+=`<rect class="ob" data-b="r${r}" x="408" y="${r*100+6}" width="92" height="88" rx="6" fill="#f4efe4"></rect><rect x="412" y="${r*100+10}" width="84" height="80" rx="3" fill="none" stroke="#15110d" stroke-opacity=".45" pointer-events="none"></rect><text class="ot" x="454" y="${r*100+44}" text-anchor="middle">ряд</text><text class="ot" x="454" y="${r*100+68}" text-anchor="middle" style="font-size:14px">+2</text>`;
@@ -1126,7 +1139,7 @@ function drawTable(){
  // фишки
  const ck=S.ph===1?S.round+'/'+(S.prevIds||[]).join():COLDK,coldNew=ck!==COLDK;COLDK=ck;/* чернеют один раз, когда стол открылся после броска */
  S.chips.forEach((id,i)=>{const b=BETS[id];h+=`<g pointer-events="none" class="chipG${coolOn(id)?' cold':''}"><circle cx="${b.x}" cy="${b.y+4}" r="28" fill="#15110d" opacity=".45"></circle>${hotOn(b)?`<circle cx="${b.x}" cy="${b.y}" r="32" fill="#d8341c" stroke="#15110d" stroke-width="2"></circle>`:''}<image href="art/chip_${CHIMG[ctT(id)]}.webp" x="${b.x-29}" y="${b.y-29}" width="58" height="58"></image>${coolOn(id)?`<image${coldNew?' class="coldIn"':''} href="art/cold_${CHIMG[ctT(id)]}.webp" x="${b.x-29}" y="${b.y-29}" width="58" height="58"></image>`:''}<text x="${b.x}" y="${b.y+33}" text-anchor="middle" dominant-baseline="central" fill="${coolOn(id)?'#b9b0a0':'#fff'}" stroke="#15110d" stroke-width="5" paint-order="stroke" style="font:800 17px 'DMW Text',sans-serif">${ctT(id)==='skull'?'+'+fxFmt(cBon(id))+' ×1,5':ctT(id)==='kost'?'+'+fxFmt(cBon(id))+' · +8с':ctT(id)==='tooth'?'+'+fxFmt(cBon(id))+' · +'+(((ctOf(id)||{}).b||0)+2)+'с':'+'+fxFmt(cBon(id))}</text></g>`});
- h+=late;$('tbl').innerHTML=`<defs><pattern id="ttexR" width="128" height="128" patternUnits="userSpaceOnUse"><image href="art/tex_red.webp" width="128" height="128"/></pattern><pattern id="ttexB" width="128" height="128" patternUnits="userSpaceOnUse"><image href="art/tex_bone.webp" width="128" height="128"/></pattern><pattern id="ttexZ" width="128" height="128" patternUnits="userSpaceOnUse"><image href="art/tex_zero.webp" width="128" height="128"/></pattern><filter id="tglow"><feGaussianBlur stdDeviation="5"/></filter><pattern id="thatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1" opacity=".22"/></pattern></defs>`+h;
+ h+=late;$('tbl').innerHTML=`<defs><pattern id="ttexR" width="128" height="128" patternUnits="userSpaceOnUse"><image href="art/tex_red.webp" width="128" height="128"/></pattern><pattern id="ttexB" width="128" height="128" patternUnits="userSpaceOnUse"><image href="art/tex_bone.webp" width="128" height="128"/></pattern><pattern id="ttexZ" width="128" height="128" patternUnits="userSpaceOnUse"><image href="art/tex_zero.webp" width="128" height="128"/></pattern><filter id="tglow"><feGaussianBlur stdDeviation="5"/></filter><pattern id="thatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000" stroke-width="1" opacity=".22"/></pattern></defs>`+h;bimFit();
  $('tbl').querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>toggleBet(e.dataset.b));
  {const used=Object.values(S.ct||{});const ex=c=>(c.v?` (+${c.v})`:'')+(c.q?` (заряд ${c.q})`:'');
  $('tray').innerHTML=(S.draw||[]).map((c,j)=>{const t=CHIPT[c.t];return`<button class="hk${used.includes(j)?' on':''}${S.hsel===j?' sel':''}${c.broken||c.gone?' brk':''}" data-h="${j}"><i>${IM('chip_'+CHIMG[c.t])}</i><span><b>${t[0]}</b><small>${c.v?'+'+c.v+' · ':''}${c.q?'заряд '+c.q+' · ':''}${t[4]}</small></span></button>`}).join('');
@@ -1339,7 +1352,7 @@ function chipLbl(id){const b=BETS[id],c=ctOf(id);return(c&&c.t!=='plain'&&CHIPT[
 function fxShake(px){if(FX.skip)return;const b=document.body;b.style.setProperty('--sh',Math.min(3,px*.4)+'px');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}
 function scoreFx(r,total,post,tg,done){
  const el=$('sfx'),P=$('sfxP'),M=$('sfxM'),L=$('sfxL'),T=$('sfxT');FX.skip=false;if(el.parentNode!==document.body)document.body.appendChild(el);hubT('');hubS('');{const vw=innerWidth||390,vh=innerHeight||800,wb=$('wheelBox').getBoundingClientRect(),ok=wb.width>40,w=ok?wb.width:vw*.76,tk=$('track').getBoundingClientRect(),sg=$('stage').getBoundingClientRect(),l=ok?(tk.width>sg.width*1.5?wb.left-tk.left-sg.width+sg.left:wb.left):vw*.18;/* место колеса после свайпа, даже если экран ещё едет */el.dataset.at='hub';{const sz=Math.min(w*.6,290),cx=l+w/2,cy=ok?wb.top+wb.height*.5:vh*.45;el.style.left=(cx-sz/2)+'px';el.style.right='auto';el.style.width=sz+'px';el.style.top=cy+'px';el.style.setProperty('--fs',Math.round(Math.max(25,Math.min(44,sz*.19)))+'px')}}el.className='on';T.textContent='';T.className='';L.textContent='';
- el.onclick=()=>{FX.skip=true};let step=0,hi=0,xi=0;/* hi: одна лестница высоты на синее, красное и ×; xi: номер × в броске */
+ el.onclick=()=>{if(TUT.cur==='math'){tutOk();return}FX.skip=true};let step=0,hi=0,xi=0;/* hi: одна лестница высоты на синее, красное и ×; xi: номер × в броске */
  const gapf=()=>Math.max(45,(nSteps>14?120:170)-step*12);
  const wait=ms=>new Promise(res=>{if(FX.skip)return res();setTimeout(res,tempoT(ms))});
  const fl=(e,v)=>e.style.setProperty('--f',Math.min(1.5,.3+Math.log10(1+Math.abs(v))*.4));
@@ -1348,17 +1361,17 @@ function scoreFx(r,total,post,tg,done){
  const boom=()=>{sndOr('score_mult','mult',{rate:dor([0,2,4][Math.min(xi,2)])});xi++;hi++};
  const fly=async(txt,cls,to,from)=>{if(FX.skip)return;const s=document.createElement('div');s.className='sfxF '+cls;s.textContent=txt;const lb=(from||L).getBoundingClientRect(),tb=to.getBoundingClientRect(),x0=lb.left+lb.width/2,y0=lb.bottom;s.style.left=x0+'px';s.style.top=y0+'px';document.body.appendChild(s);await new Promise(q=>requestAnimationFrame(()=>requestAnimationFrame(q)));s.style.transform=`translate(${tb.left+tb.width/2-x0}px,${tb.top+tb.height*.35-y0}px) scale(.55)`;s.style.opacity='.15';await wait(Math.max(70,gapf()*.75));s.remove()};
  const linked=S.net&&r.souls[0]&&(r.souls[0].tr||[]).filter(e=>e.id!==undefined&&e.a).length>1;const nSteps=r.souls.reduce((a,x)=>a+x.t.length+(x.tr||[]).length,0)+post.length;(async()=>{
-  let grand=0;
+  let grand=0,tch=!TUT.off&&!TUT.seen.calc&&total>0;const tell=async(i,a,b,c)=>{if(tch&&!TUT.off)await mathStep(i,a,b,c)};
   for(const s of r.souls){hi=0;xi=0;
    el.classList.remove('meet');P.textContent='0';M.textContent='0';fl(P,0);fl(M,0);T.textContent='';T.className='';
    if(!s.m){L.textContent='Промах';if(!FX.skip){sfx('score_miss');if(total===0&&earlyOn())sfxIn(200,'score_ember')}await wait(420);continue}
    let pv=0;for(const x of s.t){const v=parseInt(x),lab=x.split(' ').slice(1).join(' ');L.textContent=(lab?lab[0].toUpperCase()+lab.slice(1):'Шар')+' +'+v;await fly('+'+v,'b',P);pv+=v;set(P,pv);ping();await wait(gapf())}
-   let mv=1;set(M,1);await wait(gapf()*.6);
+   if(tch&&!TUT.off&&s.tr&&s.tr.length){L.textContent='';M.textContent='?';await tell(0,pv)}let mv=1;set(M,1);await wait(gapf()*.6);
    for(const e of s.tr||[]){
     const slot=e.k?document.querySelector('#shelf .slot[data-k="'+e.k+'"]'):null;if(slot&&!FX.skip){slot.classList.add('fire');setTimeout(()=>slot.classList.remove('fire'),tempoT(260))}if(e.b!==undefined){L.textContent=e.l+' +'+e.b;await fly('+'+e.b,'b',P,slot);pv+=e.b;set(P,pv);ping()}else if(e.a!==undefined){if(!e.a)continue;L.textContent=(e.id!==undefined?chipLbl(e.id)+(e.l?' '+e.l:''):e.l)+' +'+e.a;await fly('+'+e.a,'r',M,slot);mv+=e.a;set(M,mv);ping(1);if(!FX.skip){if(e.l&&e.l.startsWith('Душа'))sfx('soul_catch');else if(e.id!==undefined&&linked)sfx('thread_link',{min:150})}}
     else{L.textContent=(e.l||chipLbl(e.id))+' ×'+fxFmt(e.x);if(slot)await fly('×'+fxFmt(e.x),'r',M,slot);await wait(gapf()*.5+60);mv*=e.x;set(M,mv,true);if(!FX.skip){boom();buzz([14,40,14])}fxShake(3+step*.25);step++}
     await wait(gapf())}
-   L.textContent='';el.classList.add('meet');await wait(240);grand+=s.total;T.textContent=fxFmt(s.total);T.className='pop';if(!sfx('score_total',{g:FX.skip?.6:1})&&!FX.skip){tone(196,.25,'sine',.3);noise(.08,400,1,.4)}fxShake(5+step*.2);await wait(520)}
+   if(tch&&s.tr&&s.tr.length){L.textContent='';await tell(1,pv,mv);await tell(2,pv,mv,s.total);mathEnd();tch=false}L.textContent='';el.classList.add('meet');await wait(240);grand+=s.total;T.textContent=fxFmt(s.total);T.className='pop';if(!sfx('score_total',{g:FX.skip?.6:1})&&!FX.skip){tone(196,.25,'sine',.3);noise(.08,400,1,.4)}fxShake(5+step*.2);await wait(520)}
   for(const p of post){L.textContent=p.txt;T.textContent=fxFmt(p.show);T.classList.remove('pop');void T.offsetWidth;T.classList.add('pop');if(!FX.skip){boom();const pt=String(p.txt);if(pt.includes('стеклянный'))sfx('ball_glass_break');if(pt.includes('кровавый'))sfx('ball_blood_hit')}fxShake(6);await wait(420)}
   if(r.souls.length>1||post.length){L.textContent='Итог броска';T.textContent=fxFmt(total)}
   if(total>0&&S.score<goal(tg)&&S.score+total>=goal(tg)){T.classList.add('fire');L.textContent='Уровень пройден!';if(!FX.skip&&!sfx('score_goal')){tone(1046,.3,'sine',.15);noise(.25,900,.7,.35)}fxShake(8);await wait(700)}else await wait(total?380:120);
@@ -1393,11 +1406,11 @@ function prevWith(rel){if(!S.lastPos||(RELICS[rel][2]===3&&rel!=='prorok'))retur
 function openReward(){if(S.round<NN-1&&SLT(S.round)!==0)sfx('coin_gain');if(S.bet==='table'&&S.round<NN-1){const e=([3,4,5][SLT(S.round)]+(S.cond==='stingy'?3:0))*(hp('greed')?2:1),l=S.left,int=Math.min(2,Math.floor(S.coins/5));S.earn={e,l,int};if(SLT(S.round)===0){S.crel={c:e+l+int,o:relPick(2)}}else{S.coins+=e+l+int;if(S.st)S.st.coins+=e+l+int}}if(S.bet==='table'&&SLT(S.round)===2&&S.round<NN-1){S.bag.push({t:'rot',v:0});S.rotAdd=1}else S.rotAdd=0;if(S.round===NN-1){dropSave();openSheet('win');return}S.pick=null;S.took=null;S.swapDone=false;S.rr=1;S.culled=0;if(S.bet==='table')S.stock=stockRoll();if(S.crel&&S.crel.o.length){openSheet('crel');return}if(S.crel){S.coins+=S.crel.c;if(S.st)S.st.coins+=S.crel.c;S.crel=null}openMap('rise')}
 function openMap(mode){S.mapMode=mode;openSheet('map')}
 function openCamp(){sheet.classList.add('shop');openSheet('camp');saveRun()}
-const INTRO=['Где-то высоко над тобой звонит колокол, и звонит он по тебе.','Кто-то повязал тебе на запястье красную верёвку.','Ты стучишь в крышку, и колокол сбивается со счёта.','«Надо же, живой! Я Бим. Сыграем на твою жизнь?»'];
+const INTRO=['Где-то высоко над тобой звонит колокол, и звонит он по тебе.','Кто-то повязал тебе на запястье красную верёвку.','Ты стучишь в крышку, и колокол сбивается со счёта.','«Надо же, живой! Я Бим. Сыграем на твою жизнь в рулетку?»'];
 /* «Как играть» (D-061): четыре шага, что бывает на столе, а фишки и хозяева раскрываются. helpTx берёт отсюда же */
 const HELP=[['Мешок','bag_full','Тяни фишки, сколько хочешь. Третья гнилая порвёт мешок: всё вытянутое сгорит, на стол пойдут только простые фишки.'],
  ['Стол','chip_plain','Ставь фишки на числа и вокруг них. Каждая прибавляет к множителю своё:'],
- ['Колесо','scr_title_wheel','Потяни и отпусти. Шар приносит 10 очков. Упал на накрытое число, и очки умножаются. А если фишка стоит прямо на этом числе, бросок удвоится.'],
+ ['Колесо','scr_title_wheel','Потяни и отпусти. Шар приносит 10 синих очков. Упал на накрытое число, и они умножаются на красный множитель фишек. А если фишка стоит прямо на этом числе, бросок удвоится.'],
  ['Лавка','ic_purse','После каждого уровня трать монеты на фишки, реликвии и колесо. Каждый третий уровень держит хозяин ступени, и у него своё правило. За победу над ним Бим сделает подарок.']];
 const HELPL=[['Нить','','Соседние фишки связаны. Попал в одну, сработают все.'],
  ['Душа','ic_soul','Остаётся там, где упал шар. Фишка рядом с ней прибавит ещё +3 или больше.'],
@@ -1414,7 +1427,7 @@ function helpHtml(){const li=(ic,b,p,x)=>`<div class="hLi${x||''}">${ic}<p><b>${
 function runSum(won){const st=S.st||{throws:0,hits:0,dir:0,sum:0,bursts:0,coins:0},sp=S.bag.filter(c=>c.t!=='plain'&&c.t!=='rot').length,rt=S.bag.filter(c=>c.t==='rot').length,done=won?NN:S.round;
  const row=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
  return`<div class="sumG">${row('Ступень',won?'все шесть':ROM[STG(S.round)]+'. '+STN[STG(S.round)])}${row('Уровней пройдено',done+' из '+NN)}${row('Лучший бросок',S.best)}${row('Очков за забег',st.sum)}${row('Попаданий',st.hits+' из '+st.throws)}${row('Ровно в число',st.dir)}${row('Мешок',S.bag.length+' (особых '+sp+', гнилых '+rt+')')}${row('Мешок рвался',st.bursts+' раз')}${row('Монет заработано',st.coins)}${row('Сид',S.seed||'—')}${S.runT0?row('Время',Math.round((Date.now()-S.runT0)/60000)+' мин'):''}</div><p class="note">${S.gift?'Дар: '+GIFTS[S.gift][0]+'. ':''}${S.relics.length?'Реликвии: '+S.relics.map(r=>RELICS[r][0]).join(', ')+'.':'Реликвий не было.'}${S.ball&&S.ball!=='bone'?' Шар: '+BALLS[S.ball][0].toLowerCase()+'.':''}</p>`}
-function renderSheet(){tutDrop();renderSheet0();talkScan();if(S.sheet==='draw'&&!TUT.off&&!TUT.seen.sack&&!S.burst&&!S.draw.length&&!S.rotN){talkEnd();tutNow('sack')}}
+function renderSheet(){tutDrop();renderSheet0();talkScan();if(S.sheet==='draw'&&!TUT.off&&!S.burst){const sn=TUT.seen,k=!S.draw.length&&!S.rotN?'sack':!sn.rot?'rot':S.draw.length>=S.cap?'enough':'';if(k&&!sn[k]){talkEnd();tutNow(k)}}}
 /* шутки Бима в лавке (D-079): за забег ни одна не повторяется, а начало зависит от сида. Перед хозяином и перед III ступенью вместо шутки правило */
 const JOKES=['Заходи! Я скелет, мне скрывать нечего.','На товар ещё никто не жаловался. Покупатели тут тихие.','Выбирай спокойно. Я уже давно никуда не спешу.','Скидок не будет. От меня и так одни кости остались.','Хорошо выглядишь! Для кладбища, конечно.','Шапка не продаётся. Остальное бери.','Можешь торговаться. Ушей у меня всё равно нет.','Счастья за деньги не купишь. А вот фишку запросто.','Угостил бы тебя чаем, но во мне ничего не держится.','Я за тебя болею. Насколько скелет вообще может болеть.','А я уже присмотрел тебе местечко рядом с собой. Шучу! Выбирай.'];
 const campJoke=r=>JOKES[(r-Math.floor((r+2)/3)+[...String(S.seed||'')].reduce((a,c)=>a+c.charCodeAt(0),0))%JOKES.length];
@@ -1463,7 +1476,7 @@ function renderSheet0(){
   h+=`${b||empty?'':bagIn(S.pool)}`;
   h+=`<div style="flex:1"></div><div class="row" style="gap:8px"><button class="big alt" id="dPull" style="flex:.75" ${b||empty?'disabled':''}>Тянуть</button><button class="big" id="dGo" ${good||rn||b||empty?'':'disabled'}>${b?'К столу':'Хватит'}<small>${b?'с простыми фишками':good>=S.cap?(z?`на стол ${S.cap}, запас +${z}`:'кладёшь фишки на стол'):good?'остальные простые':rn?'на стол пойдут простые':'вытяни хотя бы одну'}</small></button></div>`;
   card.classList.add('camp','drwC');card.innerHTML=h;
-  const pull=()=>{if(TUT.cur==='sack'&&TALKS.typing){talkEnd();return}const c=pullOne();if(c){S.lastPull=c.t;if(c.t==='rot'){if(S.burst)sndOr('bag_burst','mult');else{sndOr('bag_rot','mult');if(S.rotN===rotLim()-1)sfxIn(250,'bag_strain')}buzz(S.burst?[30,40,30]:20)}else{sndOr('bag_pull','seal');buzz(10)}}renderSheet()};
+  const pull=()=>{if(['sack','rot','enough'].includes(TUT.cur)&&TALKS.typing){talkEnd();return}const c=pullOne();if(c){S.lastPull=c.t;if(c.t==='rot'){if(S.burst)sndOr('bag_burst','mult');else{sndOr('bag_rot','mult');if(S.rotN===rotLim()-1)sfxIn(250,'bag_strain')}buzz(S.burst?[30,40,30]:20)}else{sndOr('bag_pull','seal');buzz(10)}}renderSheet()};
   card.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{$('drNew').innerHTML=drTx(S.draw[+e.dataset.c]);buzz(6)});$('sack').onclick=pull;$('dPull').onclick=pull;
   $('dGo').onclick=()=>{if(!S.burst){while(S.draw.filter(c=>!c.broken&&c.t!=='needle').length<S.cap)S.draw.push({t:'plain',v:0,tmp:1})}closeSheet();render()};return}
  if(t==='pack'&&!S.packOpen.st){const P=S.packOpen,pd=PACKS[P.p];card.classList.add('camp');card.innerHTML=`${sayW('«Что внутри, не знает даже Бим. Ну, почти.»')}<div class="loot" id="loot"><div class="glow"></div><div class="box">${IM('pack_'+PACKIMG[P.p]+'_closed','cl')}${IM('pack_'+PACKIMG[P.p]+'_open','op')}</div><b>${pd[0]}</b><span>Три вещи внутри, взять можно одну</span></div><div style="flex:1"></div><button class="big" id="pkOpen">Открыть</button>`;let op=0;const open=()=>{if(P.st||op)return;op=1;const l=$('loot');l.classList.add('burst');sndOr('pack_open','mult');buzz([10,40,20,40,30]);setTimeout(()=>{P.st=1;renderSheet()},tempoT(650))};$('pkOpen').onclick=open;$('loot').onclick=open;return}
@@ -1477,10 +1490,10 @@ function renderSheet0(){
    else if(P.p==='rel'){if(!gainRel(x,'camp'))return;S.flash=`${RELICS[x][0]} теперь с тобой`;openCamp()}
    else wheelMode(x)};return}
  if(t==='srel'){card.classList.add('camp');if(!S.srel)S.srel=relPick(3);
-  card.innerHTML=`${sayW('«Возьми одну вещь на удачу. На что она годится, увидишь за столом.»')}${trayW(S.srel.map(relDisc))}<div class="shelfH"><b>Стартовая реликвия</b></div>${S.srel.map(x=>{const g=giftInfo('r:'+x);return`<button class="opt gc${relCls(x)}" data-x="${x}">${g.art}<span style="flex:1"><b>${g.nm}</b><span class="badge">${g.badge}</span><span>${g.d}</span></span></button>`}).join('')}<div style="flex:1"></div>`;
+  card.innerHTML=`${sayW(nov()?'«Будем ставить фишки и крутить колесо. А реликвия весь забег тебе помогает. Возьми любую, плохих тут нет.»':'«Возьми реликвию, она будет помогать тебе весь забег.»')}${trayW(S.srel.map(relDisc))}<div class="shelfH"><b>Реликвия на весь забег</b></div>${S.srel.map(x=>{const g=giftInfo('r:'+x);return`<button class="opt gc${relCls(x)}" data-x="${x}">${g.art}<span style="flex:1"><b>${g.nm}</b><span class="badge">${g.badge}</span><span>${g.d}</span></span></button>`}).join('')}<div style="flex:1"></div>`;
   card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>takeSrel(b.dataset.x));return}
  if(t==='crel'){const C=S.crel;card.classList.add('camp');
-  card.innerHTML=`${sayW('«Уровень пройден. Возьмёшь монеты или вещь?»',0,'_laugh')}${trayW([IM('ic_purse')].concat(C.o.map(relDisc)))}<div class="shelfH"><b>Монеты или реликвия</b></div><button class="opt gc" id="crC"><span class="ic coinI">${IM('ic_coin')}</span><span style="flex:1"><b>${C.c} мон.</b><span>${S.earn?[['За уровень',S.earn.e],['за оставшиеся броски',S.earn.l],['за накопленное',S.earn.int]].filter(x=>x[1]).map(x=>x.join(' ')).join(', '):''}</span></span></button>${C.o.map(x=>{const g=giftInfo('r:'+x);return`<button class="opt gc${relCls(x)}" data-x="${x}">${g.art}<span style="flex:1"><b>${g.nm}</b><span class="badge">вместо монет · ${g.badge}</span><span>${g.d}</span></span></button>`}).join('')}<div style="flex:1"></div>`;
+  card.innerHTML=`${sayW(!TUT.off&&!TUT.seen.shop?'«Первая победа! Монеты потратишь в моей лавке, она дальше. Возьмёшь их или сразу реликвию?»':'«Уровень пройден. Возьмёшь монеты или реликвию?»',0,'_laugh')}${trayW([IM('ic_purse')].concat(C.o.map(relDisc)))}<div class="shelfH"><b>Монеты или реликвия</b></div><button class="opt gc" id="crC"><span class="ic coinI">${IM('ic_coin')}</span><span style="flex:1"><b>${C.c} ${plu(C.c,'монета','монеты','монет')}</b><span>${S.earn?[['За уровень',S.earn.e],['за оставшиеся броски',S.earn.l],['за накопленное',S.earn.int]].filter(x=>x[1]).map(x=>x.join(' ')).join(', '):''}</span></span></button>${C.o.map(x=>{const g=giftInfo('r:'+x);return`<button class="opt gc${relCls(x)}" data-x="${x}">${g.art}<span style="flex:1"><b>${g.nm}</b><span class="badge">вместо монет · ${g.badge}</span><span>${g.d}</span></span></button>`}).join('')}<div style="flex:1"></div>`;
   $('crC').onclick=()=>{S.coins+=C.c;if(S.st)S.st.coins+=C.c;S.crel=null;sndOr('coin_gain','stamp');buzz(14);openMap('rise')};
   card.querySelectorAll('.opt[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;S.crel=null;S.earn={e:0,l:0,int:0,rel:RELICS[x][0]};SND.stamp();buzz(14);if(gainRel(x,'camp'))openMap('rise')});return}
  if(t==='deal'){const n=S.stock.findIndex(it=>it.k==='pact'&&!it.sold),it=S.stock[n];if(!it){openCamp();return}const q=PACTS[it.p],pr=price(it),ok=S.coins>=pr;card.classList.add('camp','dealC');
@@ -1571,7 +1584,7 @@ function relPool(){return NUMREL.concat(RULEREL).filter(r=>!EARLYXR.includes(r)&
 function relPick(n){const a=relPool(),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(rr('s')*a.length),1)[0]);return o}
 /* ---------- лавка Бима ---------- */
 const SHOP={straight:['Число +1','Фишка на число прибавляет к множителю на 1 больше',3],split:['Ребро +1','Фишка на ребро прибавляет к множителю на 1 больше',3],line:['Угол, ряд, колонка +1','Эти фишки прибавляют к множителю на 1 больше',3],color:['Цвет +1','Фишка на цвет прибавляет к множителю на 1 больше',3],
- thick:['Толстый сектор','Сектор в 1,5 раза шире, и шар чаще в него попадает. Максимум вдвое шире обычного',4],paint:['Перекрасить сектор','Красное в кость или кость в красное',3],notch:['Зарубка','Выбранный сектор: каждый раз, когда шар падает в него, сектор навсегда приносит на 3 синих очка больше',5],gold:['Заточить сектор','Шар в этом секторе приносит на 5 синих очков больше. Один сектор можно точить сколько угодно раз',4],curse:['Проклятый сектор','Шар в этом секторе удваивает весь бросок',6],rel:['Реликвия','',6],pact:['Сделка','',5],swap:['Перестановка','Поменять местами два ненулевых сектора вместе с цветом',3],more:['Лишний бросок','На следующем уровне на один бросок больше',6],fog:['Туман','На первом броске следующего уровня шар упадёт в половину колеса, которую покажет Бим',3],whisper:['Шёпот','На первом броске следующего уровня одно из трёх отмеченных чисел выпадает вчетверо чаще',2],ball:['Шар','',5],omen:['Знамение','На первом броске следующего уровня Бим заранее называет 4 числа, которые не выпадут',3],bagchip:['Фишка в мешок','',4],pack:['Набор','',4],clean:['Вычистить гниль','Убрать из мешка одну гнилую фишку',3],ward:['Оберег','Мешок рвётся при гнили на 1 больше',6],cull:['Выбросить простую','Убрать из мешка одну простую фишку: особые будут попадаться чаще',2],nudge:['Запасной сдвиг','Один раз сдвинуть шар на соседний сектор, когда захочешь. Держать можно один',2]};
+ thick:['Толстый сектор','Сектор в 1,5 раза шире, и шар чаще в него попадает. Максимум вдвое шире обычного',4],paint:['Перекрасить сектор','Красное в кость или кость в красное',3],notch:['Зарубка','Выбранный сектор: каждый раз, когда шар падает в него, сектор навсегда приносит на 3 синих очка больше',5],gold:['Заточить сектор','Шар в этом секторе приносит на 5 синих очков больше. Один сектор можно точить сколько угодно раз',4],curse:['Проклятый сектор','Шар в этом секторе удваивает весь бросок',6],rel:['Реликвия','',6],pact:['Сделка','',5],swap:['Перестановка','Поменять местами два ненулевых сектора вместе с цветом',3],more:['Лишний бросок','На следующем уровне на один бросок больше',6],fog:['Туман','На первом броске следующего уровня шар упадёт только в половину чисел. Остальные Бим затемнит на столе',3],whisper:['Шёпот','На первом броске следующего уровня одно из трёх чисел выпадает вчетверо чаще. Бим отметит их на столе',2],ball:['Шар','',5],omen:['Знамение','На первом броске следующего уровня не выпадут 4 числа. Бим перечеркнёт их на столе',3],bagchip:['Фишка в мешок','',4],pack:['Набор','',4],clean:['Вычистить гниль','Убрать из мешка одну гнилую фишку',3],ward:['Оберег','Мешок рвётся при гнили на 1 больше',6],cull:['Выбросить простую','Убрать из мешка одну простую фишку: особые будут попадаться чаще',2],nudge:['Запасной сдвиг','Один раз сдвинуть шар на соседний сектор, когда захочешь. Держать можно один',2]};
 const CAT={notch:'wheel',pack:'pack',clean:'chip',ward:'chip',bagchip:'chip',cull:'chip',straight:'chip',split:'chip',line:'chip',color:'chip',thick:'wheel',paint:'wheel',gold:'wheel',curse:'wheel',swap:'wheel',rel:'rel',pact:'pact',more:'pocket',nudge:'pocket',omen:'pocket',fog:'pocket',whisper:'pocket',ball:'wheel'};
 const CATN={pack:['Наборы','открываешь и берёшь одно из трёх'],chip:['Фишки','мешок и прокачка ставок'],wheel:['Колесо','меняешь сектора'],rel:['Реликвии','особые правила'],pact:['Сделки Бима','плюс и минус в одной карте'],pocket:['Карманы','разовые штуки']};
 function packOpts(p){const pk=a=>a.splice(Math.floor(rr('s')*a.length),1)[0];
@@ -1616,7 +1629,7 @@ function nextRound(){bimFace('');{const q=SLT(S.round+1);if(q<2)sfx(q?'bell_big'
  if(S.omenN){S.omenN=0;const a=[...Array(16).keys()];S.omenX=[];while(S.omenX.length<4)S.omenX.push(a.splice(Math.floor(rr('w')*a.length),1)[0]);hint(`Знамение: на первом броске не выпадут ${S.omenX.map(i=>S.nums[i]).sort((x,y)=>x-y).join(', ')}.`)}
  {const pw=Array(16).fill(1),ok=a=>a.some((v,i)=>v*pw[i]*S.wid[i]>0&&!(S.omenX&&S.omenX.includes(i))),msg=[];const arc=(st,n)=>[...Array(n)].map((_,k)=>(st+k)%16);
   const land=()=>{const w=pw.map((v,i)=>v*S.wid[i]*(S.omenX&&S.omenX.includes(i)?0:1)),t=w.reduce((a,b)=>a+b,0);let r=rr('w')*t;for(let i=0;i<16;i++)if((r-=w[i])<0)return i;return 0};
-  if(S.fogN){S.fogN=0;const tgt=land(),st=(tgt-Math.floor(rr('w')*8)+16)%16,keep=arc(st,8);for(let i=0;i<16;i++)if(!keep.includes(i))pw[i]=0;msg.push('Туман: шар упадёт в светлую половину колеса')}
+  if(S.fogN){S.fogN=0;const tgt=land(),st=(tgt-Math.floor(rr('w')*8)+16)%16,keep=arc(st,8);for(let i=0;i<16;i++)if(!keep.includes(i))pw[i]=0;msg.push('Туман: шар упадёт только в светлые числа')}
   if(has('videnie')){const tgt=land(),st=(tgt-Math.floor(rr('w')*4)+16)%16,keep=arc(st,4);for(let i=0;i<16;i++)if(!keep.includes(i))pw[i]=0;msg.push(`Видение: шар упадёт на одно из чисел ${keep.map(i=>S.nums[i]).join(', ')}`)}
   if(has('vsevedenie')){const tgt=land();for(let i=0;i<16;i++)if(i!==tgt)pw[i]=0;msg.push(`Всеведение: Бим знает, что выпадет ${S.nums[tgt]}`)}
   if(S.whN){S.whN=0;const a=[...Array(16).keys()].filter(i=>pw[i]>0&&!(S.omenX&&S.omenX.includes(i)));const mk=[];while(mk.length<3&&a.length)mk.push(a.splice(Math.floor(rr('w')*a.length),1)[0]);pw[mk[Math.floor(rr('w')*mk.length)]]*=4;S.pmk=mk;msg.push(`Шёпот: одно из чисел ${mk.map(i=>S.nums[i]).join(', ')} выпадает вчетверо чаще`)}
@@ -1626,7 +1639,7 @@ function confirmChekan(){S.sel.forEach(i=>S.nums[i]=7);S.mode=null;S.sel=[];if(S
 function confirmSwap(){const[a,b]=S.sel;[S.nums[a],S.nums[b]]=[S.nums[b],S.nums[a]];[S.cols[a],S.cols[b]]=[S.cols[b],S.cols[a]];[S.wid[a],S.wid[b]]=[S.wid[b],S.wid[a]];S.gold=S.gold.map(g=>g===a?b:g===b?a:g);if(S.notch){const na=S.notch[a],nb=S.notch[b];delete S.notch[a];delete S.notch[b];if(nb!==undefined)S.notch[a]=nb;if(na!==undefined)S.notch[b]=na}if(S.curse)S.curse=S.curse.map(g=>g===a?b:g===b?a:g);if(S.swapSrc==='free')S.swapDone=true;S.mode=null;S.sel=[];sndOr('wheel_carve','shift');drawWheel();render();openCamp()}
 function newRun(seed){closeSheet();dropSave();S=fresh(S);initSeed(seed);S.conds=rollConds();S.cond=S.conds[0]||'norm';S.runT0=Date.now();setMode();drawHand();nodeLive();W=0;ballRad=[];drawWheel();applyOrient();render();goPhase(1);hint(introHint());$('calc').textContent='';bimCls('');openMap('start')}
 /* с карты или сразу после поражения: стартовая реликвия, мешок, стол */
-function runGo(){if(S.bet==='table'&&!S.srelDone){openSheet('srel');return}if(S.draw&&!S.draw.length)openSheet('draw')}
+function runGo(){/* D-083: первый уровень новичка без жара, хватает и остальных уроков */if(nov()&&S.round===0&&!(S.st&&S.st.throws)){S.nohot=1;S.hot=[];render()}if(S.bet==='table'&&!S.srelDone){openSheet('srel');return}if(S.draw&&!S.draw.length)openSheet('draw')}
 /* ---------- chrome ---------- */
 function setMode(){CHIP3_AT=S.c3;DT.forEach((d,i)=>d[1]=Math.round(STB[STG(i)]*SLM[SLT(i)]*(S.over?OVS[STG(i)]:1)*(STG(i)<=1&&S.conds&&(S.conds[i]==='gate'||S.conds[i]==='rat')?EASYB:1)*(STG(i)<=1&&S.bet==='table'&&!S.over?EARLYX:1)/10)*10);if(S.bet==='table'&&S.round===0&&S.c3===0)S.cap=3;DEBTS=S.bet==='table'?DT:DG;if(S.bet==='table')S.seal='T';else if(S.seal==='T')S.seal='R'}
 function introHint(){if(S.net)return'Потяни колесо и отпусти.';return S.bet==='table'?`Поставь ${S.cap===3?'три фишки':'две фишки'} на полотно и набери ${DEBTS[0][1]} за три запуска. Ноль в раскладе заменяет любое число.`:'Набери 40 за три запуска. Красное даёт вдвое больше.'}
@@ -1643,8 +1656,11 @@ function bimMove(c){[$('bimBig'),$('bimFrt')].forEach(e=>{if(!e||!e.classList)re
 /* смех: рот хлопает в такт «ха-ха», потом лицо снова спокойное */
 function bimHa(ms){bimFace('laugh');const w=$('wheelBox'),n=Math.floor(ms/230),still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!still)for(let k=1;k<n;k++){FACE.t.push(setTimeout(()=>w.classList.remove('fLaugh'),k*230-70),setTimeout(()=>w.classList.add('fLaugh'),k*230))}FACE.t.push(setTimeout(()=>bimFace(''),ms))}
 function drawBims(){$('bimBig').innerHTML=bimArt()}
-let BIMM='';/* у каждого выражения своя линия локтей */const BTB={jump:[168,-287,350],sad:[128,-352,430],'':[128,-338,430]},bimTblB=()=>{const b=BTB[BIMM]||BTB[''];return`x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[2]*5/6}"`};const bimTblSrc=()=>`art/bim_table_${BIMM==='jump'?'laugh':BIMM==='sad'?'sad':'neutral'}.webp`;
-function bimCls(c){BIMM=c||'';const ti=document.getElementById('bimTblI');if(ti){ti.setAttribute('href',bimTblSrc());const b=BTB[BIMM]||BTB[''];ti.setAttribute('x',b[0]);ti.setAttribute('y',b[1]);ti.setAttribute('width',b[2]);ti.setAttribute('height',b[2]*5/6)}['bim','bimTop','bimFace','bimBig','bimSeam'].forEach(id=>{const e=$(id);if(!e)return;if(id==='bim')e.className=c;else e.className='bimx'+(c?' '+c:'')});const fr=document.getElementById('bimFrt');if(fr)fr.setAttribute('class',c||'');if(c==='sad'){bimFace('sad')}else if(c!=='jump')bimFace('')}
+let BIMM='';/* у каждого выражения своя линия локтей */const BTB={jump:[168,-287,350],sad:[128,-352,430],'':[128,-338,430]},bimTblB=()=>{const b=BTB[BIMM]||BTB[''];return`x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[2]*5/6}"`};/* места над столом мало: Бим выглядывает уменьшенным, справа от счёта */
+function bimFit(){const i=$('bimTblI'),T=$('tbl');if(!i||!T.getScreenCTM)return;const M=T.getScreenCTM(),b=BTB[BIMM]||BTB[''];if(!M||!M.d)return;const h=document.querySelector('header').getBoundingClientRect().bottom,k=Math.max(.3,Math.min(1,(M.f-40*M.d-h-2)/((-b[1]-40)*M.d))),w=b[2]*k;i.setAttribute('x',k<1?Math.max(b[0],545-w):b[0]);i.setAttribute('y',-40+(b[1]+40)*k);i.setAttribute('width',w);i.setAttribute('height',w*5/6)}
+if(typeof addEventListener==='function')addEventListener('resize',()=>requestAnimationFrame(bimFit));
+const bimTblSrc=()=>`art/bim_table_${BIMM==='jump'?'laugh':BIMM==='sad'?'sad':'neutral'}.webp`;
+function bimCls(c){BIMM=c||'';const ti=document.getElementById('bimTblI');if(ti){ti.setAttribute('href',bimTblSrc());const b=BTB[BIMM]||BTB[''];ti.setAttribute('x',b[0]);ti.setAttribute('y',b[1]);ti.setAttribute('width',b[2]);ti.setAttribute('height',b[2]*5/6);bimFit()}['bim','bimTop','bimFace','bimBig','bimSeam'].forEach(id=>{const e=$(id);if(!e)return;if(id==='bim')e.className=c;else e.className='bimx'+(c?' '+c:'')});const fr=document.getElementById('bimFrt');if(fr)fr.setAttribute('class',c||'');if(c==='sad'){bimFace('sad')}else if(c!=='jump')bimFace('')}
 
 /* ---------- карта подъёма ---------- */
 function renderMap(){const md=S.mapMode||'view',r=S.round,risen=md==='rise',cur=risen?r+1:r;card.classList.add('mapS');
@@ -1668,17 +1684,22 @@ function renderMap(){const md=S.mapMode||'view',r=S.round,risen=md==='rise',cur=
 const TUT={seen:{},off:false,q:[],cur:null};
 /* TUTK меняется вместе с порядком уроков: старые отметки «показано» прятали новичку уроки (BUG-028). Отказ от обучения переносится */
 const TUTK='dmw_tut2';
-try{const t=JSON.parse(localStorage.getItem(TUTK)||'null'),o=t||JSON.parse(localStorage.getItem('dmw_tut')||'{}');TUT.seen=t&&t.seen||{};TUT.off=!!o.off}catch(e){}
+try{const t=JSON.parse(localStorage.getItem(TUTK)||'null'),o=t||JSON.parse(localStorage.getItem('dmw_tut')||'{}');TUT.seen=t&&t.seen||{};if(TUT.seen.goal)['rot','enough','bets'].forEach(k=>TUT.seen[k]=1);TUT.off=!!o.off}catch(e){}
 /* nov: цель ещё не объяснена, чисел не показываем. firstT: самый первый бросок, под столом только самое нужное */
 const nov=()=>!TUT.off&&!TUT.seen.goal,firstT=()=>!TUT.off&&!TUT.seen.calc&&!TUT.seen.miss&&!TUT.seen.dir&&S.round===0&&!(S.st&&S.st.throws);
 const plu=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20||y>4||!y?c:y>1?b:a};
 function tutSave(){try{localStorage.setItem(TUTK,JSON.stringify({seen:TUT.seen,off:TUT.off}))}catch(e){}}
 const TUTX={
- sack:['Тяни фишки, ими и будем играть. Только бойся гнилых: третья порвёт мешок, и всё вытянутое сгорит.',()=>card.querySelector('.rotBig')],
+ /* мешок (D-081): что это, до первой вытянутой; чем опасен, сразу после неё; когда хватит, как только фишек набралось на стол */
+ sack:['Это твой мешок с фишками. Тяни их по одной, потом расставишь на столе.',()=>$('sack')],
+ rot:[()=>S.rotN?'Это гнилая, на стол её не положишь. Вытянешь три такие, и мешок порвётся, а всё вытянутое сгорит.':'Осторожно, в мешке есть и гнилые фишки. Вытянешь три, и мешок порвётся, а всё вытянутое сгорит.',()=>card.querySelector('.rotBig')],
+ enough:['Фишек на стол хватает, жми «Хватит». Или рискни и тяни ещё: каждая лишняя усилит бросок.',()=>$('dGo')],
  place:['Ставь фишку на стол. Коснись её, а потом любой клетки.',()=>S.hsel===null?document.querySelector('#tray .hk[data-h="'+freeJ()+'"]'):null],
  ball:['Готово. Пунктиром обведено то, на что ты поставил. Туда и должен упасть шар.',null],
+ bets:[()=>BTS[TUT.st||0],()=>TUT.st===1?[...document.querySelectorAll('#tbl .ob[data-b^="r"],#tbl .ob[data-b^="c"]')]:TUT.st===2?[...document.querySelectorAll('#tbl .ob[data-b^="k"]')]:null],
  goal:[()=>`Набери ${DEBTS[S.round][1]} ${plu(DEBTS[S.round][1],'очко','очка','очков')}, и верёвка потянет тебя наверх. На это у тебя ${['ни одного броска','один бросок','два броска','три броска','четыре броска','пять бросков'][S.left]||S.left+' бросков'}.`,()=>S.ph===2?[$('debt'),$('pips')]:[$('debt2'),$('pips2')]],
  dir:['В яблочко! Шар упал прямо на твою фишку, и весь бросок удвоился.',()=>$('debt2')],
+ math:[()=>'',()=>TUT.st===0?$('sfxP'):TUT.st===1?$('sfxM'):[$('sfxP'),$('sfxM')]],
  calc:[()=>{const{b,m}=TUT.sum;return`Попал! Шар принёс ${b} ${plu(b,'очко','очка','очков')}, а фишки умножили их на ${fxFmt(m)}.`},()=>$('debt2')],
  miss:['Мимо. Зато следующий шар сможешь подтолкнуть на соседнее число.',()=>$('shift2')],
  soul:['Там, где упал шар, осталась душа. Поставь фишку рядом с ней, и попадание станет дороже.',null],
@@ -1686,8 +1707,7 @@ const TUTX={
  /* black: три реплики подряд, по одной мысли. Показываем один раз и тем, кто отказался от обучения или прошёл его раньше (новый ключ) */
  black:[()=>BLK[TUT.st||0],()=>[...document.querySelectorAll('#tbl .chipG.cold')]],
  third:[()=>THR[TUT.st||0],()=>TUT.st===1?null:$('tray')],
- edge:['На ребре фишка накроет две клетки, на углу все четыре. Попасть легче, но и награда скромнее.',null],
- hot:['Видишь, две клетки горят? Фишка на них принесёт больше.',null],
+ hot:['Две клетки горят, это жар. Фишка на такой клетке даст на четверть больше.',null],
  spare:['Фишки, что остались в руке, тоже помогают. Каждая прибавит единицу к множителю.',()=>$('tray')],
  shop:['Вот и моя лавка. За каждый пройденный уровень я плачу монетами. Трать их здесь.',null],
  cond:[()=>{const c=S.conds[S.round+1];return`У следующего уровня своё правило. ${CONDS[c][1]}. Что ждёт дальше, видно на карте.`},null],
@@ -1695,8 +1715,10 @@ const TUTX={
 const BLK=['Видишь, фишка почернела? Она осталась на том же месте, что и в прошлый бросок.','На старом месте она даёт вдвое меньше.','Передвинь её: коснись фишки, а потом другой клетки. Там она снова посветлеет.'];
 /* third: с III ступени на столе три места. Урок начинается, когда две фишки уже стоят, а третья ещё в руке */
 const THR=['У тебя ещё одна фишка. С этой ступени на столе три места.','Свяжи все три нитью: попадёшь в любую, и сработают все.','Коснись фишки в руке, а потом клетки рядом с остальными.'];
-/* уроки в три реплики; их видят один раз и те, кто отказался от обучения */
-const STEPS={black:BLK,third:THR},offK=k=>TUT.off&&!STEPS[k];
+/* bets (D-082): все виды ставок до первого броска, рука показывает каждый на столе */
+const BTS=['Ставить можно не только на число. На ребре фишка накроет две клетки, на углу четыре.','Кнопки справа и снизу ставят на целый ряд или колонку.','А эти две ставят на цвет. Чем больше клеток накрыто, тем легче попасть, но награда скромнее.'];
+/* уроки в три реплики. ALW видят один раз и те, кто отказался от обучения */
+const STEPS={black:BLK,third:THR,bets:BTS},ALW={black:1,third:1,hot:1},offK=k=>TUT.off&&!ALW[k];
 /* первая свободная фишка в руке */
 const freeJ=()=>{const u=Object.values(S.ct||{});return(S.draw||[]).findIndex((c,j)=>!c.broken&&!c.gone&&!u.includes(j))};
 /* уроки фишек: один раз на каждый вид, не больше одного урока за бросок. Игрок берёт фишку и ставит её сам */
@@ -1717,29 +1739,29 @@ const lesT=()=>TUT.cur&&TUT.cur.slice(0,2)==='c_'?TUT.cur.slice(2):null,lesKey=(
 Object.keys(CHIPL).forEach(t=>{TUTX['c_'+t]=[CHIPL[t],()=>{const j=lesJ(t);return S.hsel!==null&&S.hsel===j?$('tbl'):document.querySelector('#tray .hk[data-h="'+j+'"]')}]});
 /* Бим говорит по очереди: сначала реплика экрана, потом шаг обучения в том же пузыре.
    На столе и у колеса пузыря нет, там панель внизу, а сам Бим на это время уходит со стола. */
-const TUTP={sack:['draw'],place:['t'],ball:['t'],goal:['t','w'],dir:['t'],calc:['t'],miss:['t'],black:['t'],third:['t'],soul:['t'],chain:['t'],edge:['t'],hot:['t'],spare:['t'],boss:['camp'],cond:['camp'],shop:['camp']};Object.keys(CHIPL).forEach(t=>TUTP['c_'+t]=['t']);const TUTO=Object.keys(TUTP);
+const TUTP={sack:['draw'],rot:['draw'],enough:['draw'],place:['t'],ball:['t'],bets:['t'],goal:['t','w'],dir:['t'],calc:['t'],miss:['t'],black:['t'],third:['t'],soul:['t'],chain:['t'],hot:['t'],spare:['t'],boss:['camp'],cond:['camp'],shop:['camp']};Object.keys(CHIPL).forEach(t=>TUTP['c_'+t]=['t']);const TUTO=Object.keys(TUTP);
 /* урок о броске годится только сразу после этого броска */
 const now=x=>!!TUT.sum&&TUT.sum.k===lesKey()&&TUT.sum[x];
-const TUTV={sack:()=>!S.burst,place:()=>!S.chips.length&&freeJ()>=0,ball:()=>S.chips.length>0,chain:()=>netLinks().length>0,miss:()=>now('miss')&&S.shift,dir:()=>now('dir'),calc:()=>now('hit'),soul:()=>S.soul!=null&&TUT.blk!==lesKey(),black:()=>S.chips.some(coolOn),third:()=>S.cap>=3&&S.c3>0&&STG(S.round)===STG(CHIP3_AT)&&slotN()===2&&freeJ()>=0,edge:()=>!S.pupLock,hot:()=>liveT()&&!!S.hot&&S.hot.length===2,spare:()=>!!TUT.seen.calc&&zapas()>0&&slotN()>=S.cap,boss:()=>!!BOSS[S.conds[S.round+1]],cond:()=>{const c=S.conds[S.round+1];return!!c&&c!=='norm'&&!BOSS[c]}};
+const TUTV={sack:()=>!S.burst&&!S.draw.length&&!S.rotN,rot:()=>!S.burst,enough:()=>!S.burst&&S.draw.length>=S.cap,place:()=>!S.chips.length&&freeJ()>=0,ball:()=>S.chips.length>0,chain:()=>netLinks().length>0&&!!TUT.seen.goal&&!!(S.st&&S.st.throws),miss:()=>now('miss')&&S.shift,dir:()=>now('dir'),calc:()=>now('hit'),soul:()=>S.soul!=null&&TUT.blk!==lesKey(),black:()=>S.chips.some(coolOn),third:()=>S.cap>=3&&S.c3>0&&STG(S.round)===STG(CHIP3_AT)&&slotN()===2&&freeJ()>=0,bets:()=>S.chips.length>0,hot:()=>liveT()&&!!S.hot&&S.hot.length===2,spare:()=>!!TUT.seen.calc&&zapas()>0&&slotN()>=S.cap,boss:()=>!!BOSS[S.conds[S.round+1]],cond:()=>{const c=S.conds[S.round+1];return!!c&&c!=='norm'&&!BOSS[c]}};
 /* фишку взяли в руку: её урок показываем сразу, иначе не больше одного совета за бросок */
 const inHand=t=>S.hsel!==null&&S.draw&&S.draw[S.hsel]&&S.draw[S.hsel].t===t;Object.keys(CHIPL).forEach(t=>TUTV['c_'+t]=()=>TUT.seen.goal&&lesJ(t)>=0&&!S.pupLock&&(inHand(t)||TUT.les!==lesKey()));
-const TIPS=['edge','hot','spare'],isTip=k=>TIPS.includes(k)||k.slice(0,2)==='c_';
+const TIPS=['hot','spare'],isTip=k=>TIPS.includes(k)||k.slice(0,2)==='c_';
 const TUTNOW=()=>typeof performance!=='undefined'?performance.now():Date.now();
 function tut(k){if(offK(k)||TUT.seen[k]||TUT.cur===k||TUT.q.includes(k)||!TUTX[k])return;TUT.q.push(k);TUT.q.sort((a,b)=>TUTO.indexOf(a)-TUTO.indexOf(b));tutWake(250)}
 /* показать прямо сейчас, не дожидаясь очереди */
 function tutNow(k){if(TUT.off||TUT.seen[k]||TUT.cur)return;TUT.q=TUT.q.filter(x=>x!==k);TUT.q.unshift(k);if(TUT.tm)clearTimeout(TUT.tm);tutTick(1)}
 /* зовётся после каждой отрисовки стола. Что показать, решает состояние стола: поставить фишку, куда упадёт шар, цель, потом по одному совету за бросок */
-function tutTbl(){if(TUT.off&&(TUT.seen.black&&TUT.seen.third||TUT.cur&&!STEPS[TUT.cur])||!S.net||S.over||S.sheet||S.ph!==1||S.phase!=='idle'||S.mode)return;const n=S.chips.length,t=lesT(),sn=TUT.seen;
+function tutTbl(){if(TUT.off&&(TUT.seen.black&&TUT.seen.third&&TUT.seen.hot||TUT.cur&&!ALW[TUT.cur])||!S.net||S.over||S.sheet||S.ph!==1||S.phase!=='idle'||S.mode)return;const n=S.chips.length,t=lesT(),sn=TUT.seen;
  if(TUT.cur&&!TUT.dock){const c=TUT.cur;if(c==='place'){if(n){sn.place=1;tutSave();talkEnd();tutHide();tut('ball')}else{tutHi(true);demo()}return}
   if(c==='black'){const cn=S.chips.filter(coolOn).length;if(cn<TUT.c0){if(TUT.st<2)blkStep(2);if(S.chips.length>=TUT.n0){tutHi(true);demoEnd();tutAuto();return}}tutHi(true);demo();return}
   if(c==='third'){tutHi(true);if(slotN()>=S.cap){demoEnd();tutAuto()}else if(slotN()<2){TUT.q=TUT.q.filter(x=>x!==c);tutHide()}else demo();return}
   tutHi(true);if(t&&S.hsel===null)lesShow(t);demo();if(t&&S.chips.some(id=>ctT(id)===t))tutAuto();return}
- if(!sn.black&&TUTV.black()){tut('black');if(TUT.off)return}else if(!sn.third&&TUTV.third()){tut('third');return}else if(TUT.off)return;
+ if(!sn.black&&TUTV.black()){tut('black');if(TUT.off)return}else if(!sn.third&&TUTV.third()){tut('third');return}else if(TUT.off){if(!sn.hot&&TUTV.hot())tut('hot');return}
  if(!sn.place&&n){sn.place=1;tutSave()}
- if(!sn.place){tut('place');return}if(!sn.ball){tut('ball');return}if(!sn.goal){tut('goal');return}
+ if(!sn.place){tut('place');return}if(!sn.ball){tut('ball');return}if(!sn.bets){tut('bets');return}if(!sn.goal){tut('goal');return}
  TUT.q=TUT.q.filter(x=>!isTip(x));const hc=Object.keys(CHIPL).find(x=>inHand(x)&&!sn['c_'+x]);if(hc){tut('c_'+hc);return}
- if(TUT.les===lesKey()||!sn.edge&&!(S.st&&S.st.throws))return;
- const k=['edge'].concat([...new Set((S.draw||[]).map(c=>c.t))].filter(x=>CHIPL[x]).map(x=>'c_'+x),'hot','spare').find(x=>!sn[x]&&TUTV[x]());if(k)tut(k)}
+ if(TUT.les===lesKey()||!sn.hot&&!TUTV.hot()&&!(S.st&&S.st.throws))return;
+ const k=['hot'].concat([...new Set((S.draw||[]).map(c=>c.t))].filter(x=>CHIPL[x]).map(x=>'c_'+x),'spare').find(x=>!sn[x]&&TUTV[x]());if(k)tut(k)}
 function lesShow(t){lesSee(lesJ(t))}
 function lesSee(j){const e=document.querySelector('#tray .hk[data-h="'+j+'"]'),y=$('tray');if(e&&y&&(e.offsetLeft<y.scrollLeft||e.offsetLeft+e.offsetWidth>y.scrollLeft+y.clientWidth))y.scrollLeft=Math.max(0,e.offsetLeft-y.offsetLeft-6)}
 /* игрок сделал то, о чём говорил Бим: даём фразе договориться и убираем панель */
@@ -1754,14 +1776,17 @@ function tutTick(now){TUT.tm=0;TUT.at=0;if(TUT.cur||TALKS.typing)return;const k=
  TUT.q.splice(TUT.q.indexOf(k),1);TUT.cur=k;TUT.n0=S.chips.length;if(isTip(k)||k==='soul'||STEPS[k])TUT.les=lesKey();TUT.st=0;if(k==='black'){TUT.blk=lesKey();TUT.c0=S.chips.filter(coolOn).length}if(k.slice(0,2)==='c_')lesShow(k.slice(2));const x=TUTX[k],t=typeof x[0]==='function'?x[0]():x[0];
  if(S.sheet)tutDock(t);else tutPanel(t)}
 function tutDock(t){const o=card.querySelector('.sayW');if(!o){tutDrop();return}
- const w=document.createElement('div');w.className='sayW tutW';w.innerHTML=bimH()+'<div class="say">'+(TUT.cur==='sack'?'<span class="tutPic">'+IM('chip_rot')+'<small>гнилая</small></span>':'')+'<span class="tutTx"></span><span class="tutR"><button class="tutSkip">Пропустить обучение</button><button class="tutOk">Понятно</button></span></div>';
+ const w=document.createElement('div');w.className='sayW tutW';w.innerHTML=bimH()+'<div class="say">'+(TUT.cur==='rot'?'<span class="tutPic">'+IM('chip_rot')+'<small>гнилая</small></span>':'')+'<span class="tutTx"></span><span class="tutR"><button class="tutSkip">Пропустить обучение</button><button class="tutOk">Понятно</button></span></div>';
  o.before(w);o.classList.add('tutO');card.classList.add('tutD');TUT.dock=w;TUT.org=o;card.classList.add('tutLk');setTimeout(()=>card.classList.remove('tutLk'),450);
  const x=w.querySelector('.tutTx');x.textContent=t;x.onclick=e=>{if(!talkTap(e))tutOk()};w.querySelector('.tutOk').onclick=tutOk;w.querySelector('.tutSkip').onclick=tutSkip;lastTalk='';tutHi(true);talk(x,w.querySelector('.bimH'),'tut:'+TUT.cur)}
+/* счёт по частям (D-085): синие очки, красный множитель, произведение. scoreFx ждёт, пока игрок нажмёт «Понятно» */
+function mathStep(i,a,b,c){return new Promise(ok=>{if(TUT.cur&&TUT.cur!=='math')tutHide();TUT.cur='math';TUT.st=i;TUT.adv=ok;tutPanel([`Синее число: шар принёс ${fxFmt(a)} ${plu(a,'очко','очка','очков')}.`,`Красное число: фишки дали множитель ${fxFmt(b)}.`,`Одно умножаем на другое: ${fxFmt(a)} × ${fxFmt(b)} = ${fxFmt(c)}. Столько очков ты получишь за бросок.`][i])})}
+function mathEnd(){if(TUT.cur!=='math')return;TUT.seen.calc=1;tutSave();tutHide()}
 /* следующая реплика того же урока: панель остаётся, меняется текст и показ */
 function blkStep(n){TUT.st=n;talkEnd();tutPanel(STEPS[TUT.cur][n])}
 function tutPanel(t){const b=$('tut');$('tutSkip').hidden=TUT.off;$('tutT').style.minHeight='';$('tutT').textContent=t;const wh=S.ph===2;$('tutF').innerHTML=wh?'':bimH();b.hidden=false;app.classList.toggle('tutK',wh);app.classList.add('tutOn');b.classList.toggle('act',TUT.cur==='place');tutPlace();demo();lastTalk='';talk($('tutT'),wh?$('wheelBox'):$('tutF').querySelector('.bimH'),'tut:'+TUT.cur)}
 /* панель встаёт туда, где меньше всего закрывает стол, руку, колесо и то, о чём речь */
-function tutPlace(){const b=$('tut');if(!b||b.hidden||!TUT.cur||!b.getBoundingClientRect)return;const e=tutHi(true),H=innerHeight,h=b.offsetHeight;if(STEPS[TUT.cur]&&TUT.st>0&&b.getBoundingClientRect().top>=0&&b.getBoundingClientRect().bottom<=H-4)return;const R=x=>{const q=x&&x.getBoundingClientRect();return q&&q.height>4?q:null},hs=e.map(R).filter(Boolean),hi=hs.length?{top:Math.min(...hs.map(q=>q.top)),bottom:Math.max(...hs.map(q=>q.bottom))}:null;
+function tutPlace(){const b=$('tut');if(!b||b.hidden||!TUT.cur||!b.getBoundingClientRect)return;const e=tutHi(true),H=innerHeight,h=b.offsetHeight;if(STEPS[TUT.cur]&&TUT.cur!=='bets'&&TUT.st>0&&b.getBoundingClientRect().top>=0&&b.getBoundingClientRect().bottom<=H-4)return;const R=x=>{const q=x&&x.getBoundingClientRect();return q&&q.height>4?q:null},hs=e.map(R).filter(Boolean),hi=hs.length?{top:Math.min(...hs.map(q=>q.top)),bottom:Math.max(...hs.map(q=>q.bottom))}:null;
  const ob=(S.ph===2?[['wheelBox',2],['pips',1],['shiftChip',1]]:[['tbl',2],['tray',3],['debt2',3],['pips2',2]]).map(([i,k])=>[R($(i)),k]).concat([[hi,6]]).filter(o=>o[0]);const ys=[H-h-8,8];if(hi)ys.push(hi.bottom+10,hi.top-h-10);ob.forEach(o=>ys.push(o[0].bottom+6));
  let best=null;ys.forEach((y,i)=>{if(y<4||y+h>H-4)return;const c=ob.reduce((a,[q,k])=>a+k*Math.max(0,Math.min(y+h,q.bottom)-Math.max(y,q.top)),0)+i*.01;if(!best||c<best[1])best=[y,c]});
  b.style.bottom='auto';b.style.top=Math.max(4,best?best[0]:H-h-8)+'px'}
@@ -1770,10 +1795,10 @@ if(typeof addEventListener==='function')addEventListener('resize',()=>{tutPlace(
    Без движения (prefers-reduced-motion) это неподвижная картинка: фишка уже на клетке, палец на неё указывает */
 const DEMO={key:'',an:[]};
 function demoEnd(){DEMO.an.forEach(a=>a.cancel());DEMO.an=[];DEMO.key='';const d=$('demo');if(d)d.hidden=true}
-function demo(){const c=TUT.cur,d=$('demo');if(!d||!d.animate)return;if(!['place','edge','soul','black','hot','third'].includes(c)||S.sheet||S.ph!==1){demoEnd();return}
+function demo(){const c=TUT.cur,d=$('demo');if(!d||!d.animate)return;if(!['place','bets','soul','black','hot','third'].includes(c)||S.sheet||S.ph!==1){demoEnd();return}
  const key=c+':'+(TUT.st||0)+':'+S.hsel+':'+S.chips.join();if(key===DEMO.key)return;demoEnd();DEMO.key=key;const T=$('tbl'),M=T.getScreenCTM();if(!M)return;DEMO.m=[M.a,M.e,M.f].map(Math.round).join();clearInterval(DEMO.t);DEMO.t=setInterval(()=>{if(!DEMO.key){clearInterval(DEMO.t);return}const q=T.getScreenCTM();if(q&&[q.a,q.e,q.f].map(Math.round).join()!==DEMO.m){DEMO.key='';demo()}},250);const P=(x,y)=>[M.a*x+M.e,M.d*y+M.f],u=M.a,pn=$('tut').getBoundingClientRect(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const free=id=>!S.chips.includes(id)&&!(c==='black'&&S.prevIds&&S.prevIds.includes(id))&&!boardOn(BETS[id])&&(id[0]!=='s'||BETS[id].n[0]!==S.soul),vis=id=>{const y=P(0,BETS[id].y)[1];return y<pn.top-20*u||y>pn.bottom+20*u},pick=a=>a.find(id=>free(id)&&vis(id))||a.find(free);
- const cells=(id,fx)=>(Array.isArray(id)?id:BETS[id].n).map(n=>{const e=document.createElement('i'),[x,y]=P(n%4*100+4,(n>>2)*100+4);e.style.cssText=`left:${x}px;top:${y}px;width:${92*u}px;height:${92*u}px`;d.append(e);if(fx)DEMO.an.push(e.animate(fx[0],fx[1]));return e});
+ const cells=(id,fx)=>(Array.isArray(id)?id:BETS[id].k==='color'?[...Array(16).keys()].filter(n=>numCol(TN(n))===BETS[id].c):BETS[id].n).map(n=>{const e=document.createElement('i'),[x,y]=P(n%4*100+4,(n>>2)*100+4);e.style.cssText=`left:${x}px;top:${y}px;width:${92*u}px;height:${92*u}px`;d.append(e);if(fx)DEMO.an.push(e.animate(fx[0],fx[1]));return e});
  const img=(n,w,cl)=>{const e=new Image();e.src=AR(n);e.className=cl;e.style.width=w+'px';d.append(e);return e},cw=62*u,at=(x,y,s,r)=>`translate(${x}px,${y}px) scale(${s||1}) rotate(${r||0}deg)`,run=(e,k,ms)=>DEMO.an.push(e.animate(k,{duration:ms,iterations:Infinity,easing:'ease-in-out'}));
  d.innerHTML='';d.hidden=false;
  if(c==='black'){const cl=S.chips.filter(coolOn),ring=id=>{const e=document.createElement('i'),[x,y]=P(BETS[id].x,BETS[id].y),w=84*u;e.className='dmR';e.style.cssText=`left:${x-w/2}px;top:${y-w/2}px;width:${w}px;height:${w}px`;d.append(e);return e};
@@ -1786,7 +1811,7 @@ function demo(){const c=TUT.cur,d=$('demo');if(!d||!d.animate)return;if(!['place
    run(lit,[C(0,mx,my,1.15,0),C(.5,mx,my,1.15,0),C(.54,mx,my,1.15,1),C(.58,bx,by,1.12,1),C(.62,bx,by,.95,1),C(.66,bx,by,1,1),C(.94,bx,by,1,1),C(1,bx,by,1,0)]);
    run(cell,[{offset:0,opacity:0},{offset:.36,opacity:0},{offset:.44,opacity:1},{offset:.94,opacity:1},{offset:1,opacity:0}]);return}}
  if(c==='soul'||c==='hot'){const ns=c==='soul'?[S.soul]:S.hot;cells(ns,still?null:[[{opacity:1},{opacity:.15},{opacity:1}],{duration:1300,iterations:Infinity,easing:'ease-in-out'}]);return}
- if(c==='edge'){const a=pick(['h11','h10','h21','h12','v11','v12']),b=pick(['q11','q10','q21','q12','q00']);if(!a||!b)return;[a,b].forEach((id,i)=>{if(still&&i)return;const on=i?[[0,0],[.5,0],[.56,1],[.94,1],[1,0]]:[[0,0],[.06,1],[.44,1],[.5,0],[1,0]],k=on.map(([offset,opacity])=>({offset,opacity})),o={duration:4400,iterations:Infinity};cells(id,still?null:[k,o]);const e=img('chip_plain',cw,'dmC'),[x,y]=P(BETS[id].x,BETS[id].y);e.style.transform=at(x-cw/2,y-cw/2);if(!still)DEMO.an.push(e.animate(k,o))});return}
+ if(c==='bets'){const st=TUT.st||0,a=st?st===1?'r1':'kR':pick(['h11','h10','h21','h12','v11','v12']),b=st?st===1?'c2':'kB':pick(['q11','q10','q21','q12','q00']);if(!a||!b)return;[a,b].forEach((id,i)=>{if(still&&i)return;const on=i?[[0,0],[.5,0],[.56,1],[.94,1],[1,0]]:[[0,0],[.06,1],[.44,1],[.5,0],[1,0]],k=on.map(([offset,opacity])=>({offset,opacity})),o={duration:4400,iterations:Infinity};cells(id,still?null:[k,o]);const e=img('chip_plain',cw,'dmC'),[x,y]=P(BETS[id].x,BETS[id].y);e.style.transform=at(x-cw/2,y-cw/2);if(!still)DEMO.an.push(e.animate(k,o))});return}
   if(c==='third'&&TUT.st<1){d.hidden=true;return}
   const nb=c==='third'?[...Array(16).keys()].map(n=>['s'+n,S.chips.filter(x=>INS[BETS[x].k]&&cAdj([n],BETS[x].n)).length]).filter(x=>x[1]&&!S.chips.some(y=>BETS[y].n.includes(+x[0].slice(1)))).sort((a,b)=>b[1]-a[1]).map(x=>x[0]):[];
  const j=S.hsel!==null?S.hsel:freeJ();if(j<0||!S.draw||!S.draw[j])return;const h=document.querySelector('#tray .hk[data-h="'+j+'"] i'),id=pick(nb.concat(['s6','s5','s9','s10','s2','s1']));if(!h||!id)return;lesSee(j);const q=h.getBoundingClientRect(),sx=q.left+q.width/2,sy=q.top+q.height/2,[tx,ty]=P(BETS[id].x,BETS[id].y),HW=46,ox=-HW*.24,oy=-2;
@@ -1799,13 +1824,13 @@ function demo(){const c=TUT.cur,d=$('demo');if(!d||!d.animate)return;if(!['place
  else{const ms=2200;run(hand,[H(0,tx+26,ty+34,1,0),H(.2,tx,ty,1,1),H(.28,tx,ty,.86,1),H(.36,tx,ty,1,1),H(.55,tx+22,ty+30,1,1),H(.9,tx+22,ty+30,1,0),H(1,tx+22,ty+30,1,0)],ms);
   run(chip,[C(0,sx,sy,s1,0),C(.26,sx,sy,s1,0),C(.28,sx,sy,s1,1),C(.38,mx,my,1.15,1),C(.46,tx,ty,1.12,1),C(.5,tx,ty,.94,1),C(.54,tx,ty,1,1),C(.9,tx,ty,1,1),C(1,tx,ty,1,0)],ms);
   run(ring,[{offset:0,opacity:.4},{offset:.28,opacity:1},{offset:.9,opacity:1},{offset:1,opacity:.4}],ms)}}
-function tutHide(){tutHi(false);demoEnd();if(TUT.dock){TUT.dock.remove();if(TUT.org)TUT.org.classList.remove('tutO');card.classList.remove('tutD','tutLk')}TUT.dock=TUT.org=null;const b=$('tut');if(b)b.hidden=true;app.classList.remove('tutOn','tutK');TUT.cur=null}
+function tutHide(){if(TUT.adv){const f=TUT.adv;TUT.adv=null;f()}tutHi(false);demoEnd();if(TUT.dock){TUT.dock.remove();if(TUT.org)TUT.org.classList.remove('tutO');card.classList.remove('tutD','tutLk')}TUT.dock=TUT.org=null;const b=$('tut');if(b)b.hidden=true;app.classList.remove('tutOn','tutK');TUT.cur=null}
 /* игрок ушёл с экрана, не нажав «Понятно»: почти дослушанный шаг считается показанным, иначе он вернётся один раз */
 function tutDrop(){const k=TUT.cur;if(!k)return;const T=TALKS,hf=!T.typing||T.n>T.full.length*.6;talkEnd();TUT.re=TUT.re||{};if(k==='place'){}else if(hf&&!(STEPS[k]&&TUT.st<1)||TUT.re[k]){TUT.seen[k]=1;tutSave()}else{TUT.re[k]=1;TUT.q.unshift(k)}tutHide()}
-function tutOk(all){talkEnd();if(TUT.cur==='place')return;if(STEPS[TUT.cur]&&all!==1&&TUT.st<2){blkStep(TUT.st+1);return}if(TUT.cur)TUT.seen[TUT.cur]=1;tutSave();tutHide();tutWake(400);setTimeout(tutTbl,450)}
-function tutSkip(){talkEnd();if(STEPS[TUT.cur])TUT.seen[TUT.cur]=1;TUT.off=true;TUT.q=[];tutSave();tutHide()}
+function tutOk(all){talkEnd();if(TUT.cur==='place')return;if(TUT.cur==='math'){const f=TUT.adv;TUT.adv=null;if(f)f();return}if(STEPS[TUT.cur]&&all!==1&&TUT.st<2){blkStep(TUT.st+1);return}if(TUT.cur)TUT.seen[TUT.cur]=1;tutSave();tutHide();tutWake(400);setTimeout(tutTbl,450)}
+function tutSkip(){talkEnd();if(ALW[TUT.cur]||STEPS[TUT.cur])TUT.seen[TUT.cur]=1;TUT.off=true;TUT.q=[];tutSave();tutHide()}
 $('tutT').onclick=e=>{if(talkTap(e))return;tutOk()};$('tutOk').onclick=()=>tutOk();$('tutSkip').onclick=tutSkip;
-const WSHORT={notch:'Растёт на +3 синих за каждый шар в нём',curse:'Шар в нём удваивает весь бросок',thick:'Сектор шире, шар чаще в нём',paint:'Красное ↔ кость',gold:'Шару в нём +5 очков',swap:'Два сектора меняются местами',more:'+1 бросок на следующем уровне',nudge:'Сдвиг шара про запас',omen:'4 числа не выпадут на первом броске',fog:'Шар упадёт в половину колеса',whisper:'Одно из трёх чисел чаще'};
+const WSHORT={notch:'Растёт на +3 синих за каждый шар в нём',curse:'Шар в нём удваивает весь бросок',thick:'Сектор шире, шар чаще в нём',paint:'Красное ↔ кость',gold:'Шару в нём +5 очков',swap:'Два сектора меняются местами',more:'+1 бросок на следующем уровне',nudge:'Сдвиг шара про запас',omen:'4 числа не выпадут на первом броске',fog:'Шар упадёт в половину чисел',whisper:'Одно из трёх чисел чаще'};
 
 /* ---------- арт-пак 22.12: имена файлов ---------- */
 const AR=n=>'art/'+n+'.webp',IM=(n,c,x)=>`<img src="${AR(n)}" alt=""${c?` class="${c}"`:''}${x||''}>`,CN=()=>IM('ic_coin','cn');
