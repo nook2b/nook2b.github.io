@@ -760,6 +760,15 @@ body.lo.tutL #tact{margin-top:34px}
 .slot em.off{opacity:.4}
 .wNew{animation:thShow .12s linear .06s both}.wNew .wkn{transform-box:fill-box;transform-origin:50% 50%;animation:chSit .2s ease-out .12s both}@media (prefers-reduced-motion:reduce){.wNew,.wNew .wkn{animation:none}}
 #vrP{display:inline-flex;align-items:center;gap:3px;margin-left:6px;opacity:.55;white-space:nowrap}#vrP img{width:24px;height:24px}#vrP b{font:800 15px 'DMW Text',sans-serif;color:var(--ink)}#vrP.on{opacity:1}#vrP.on b{color:var(--red)}#vrP.bmp{animation:chSit .2s ease-out}@media (prefers-reduced-motion:reduce){#vrP.bmp{animation:none}}
+.fkD{opacity:.52;animation:thShow .16s linear}.fkN{animation:fkP 1s ease-in-out infinite alternate}.fkA{animation:fkP .7s ease-in-out infinite alternate}
+.fkH{animation:fkIn .22s ease-out}.fkH[data-f]{animation:fkF .09s ease-in both}
+@keyframes fkP{from{opacity:.55}to{opacity:1}}@keyframes fkIn{from{translate:-40px 0;opacity:0}to{translate:0 0;opacity:1}}@keyframes fkF{0%{rotate:0deg}35%{rotate:calc(var(--d)*7deg)}100%{rotate:calc(var(--d)*-14deg);translate:4px 0}}
+#sfxT.p1{scale:1.1}#sfx.p2 .sfxN::before{scale:1.45;transform-origin:50% 100%}
+.bar.taut{animation:taut .42s linear}.bar.taut i{filter:brightness(1.25)}@keyframes taut{0%{transform:scaleY(1)}12%{transform:scaleY(.55) translateY(-1px)}26%{transform:scaleY(.7) translateY(2px)}42%{transform:scaleY(.62) translateY(-2px)}58%{transform:scaleY(.8) translateY(1px)}76%{transform:scaleY(.9) translateY(-1px)}100%{transform:none}}
+#sfxT.ink{color:#f4efe4;margin-top:20px}#sfxT.ink::before{display:none}#sfxT.ink::after{content:'';position:absolute;left:50%;top:50%;width:calc(100% + 92px);min-width:190px;aspect-ratio:300/150;translate:-50% -47%;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180'%3E%3Cg fill='%2315110d'%3E%3Cpath d='M250 81Q231 90 253 99Q275 108 251 111Q227 114 229 123Q232 133 214 131Q196 129 196 145Q196 161 177 148Q159 135 148 145Q137 154 129 145Q121 136 98 145Q75 154 84 137Q93 120 75 119Q56 119 66 110Q76 101 47 95Q17 90 43 84Q69 78 64 70Q60 62 72 59Q84 56 79 40Q73 24 97 34Q120 44 128 34Q137 25 148 35Q159 45 176 35Q192 25 194 38Q196 50 211 50Q226 50 222 60Q218 69 243 71Q269 73 250 81Z'/%3E%3Ccircle cx='282' cy='119' r='5.0'/%3E%3Ccircle cx='199' cy='166' r='4.0'/%3E%3Ccircle cx='37' cy='141' r='6.0'/%3E%3Ccircle cx='26' cy='53' r='3.5'/%3E%3Ccircle cx='107' cy='10' r='5.0'/%3E%3Ccircle cx='258' cy='37' r='4.5'/%3E%3Ccircle cx='271' cy='61' r='3.0'/%3E%3C/g%3E%3Cg stroke='%23f4efe4' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M236 100L250 102'/%3E%3Cpath d='M234 106L247 109'/%3E%3Cpath d='M67 107L54 110'/%3E%3Cpath d='M64 100L50 101'/%3E%3Cpath d='M68 72L54 69'/%3E%3Cpath d='M232 71L245 68'/%3E%3Cpath d='M236 78L249 76'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;animation:inkS .16s cubic-bezier(.2,1.5,.5,1)}@keyframes inkS{from{scale:.25}to{scale:1}}
+.pwRay{position:absolute;left:50%;top:50%;width:150%;max-width:none;translate:-50% -50%;z-index:-1;pointer-events:none;animation:ray .74s ease-out both}@keyframes ray{0%{opacity:0;scale:.7;rotate:-6deg}25%{opacity:1}70%{opacity:1}100%{opacity:0;scale:1.05;rotate:6deg}}
+@media (prefers-reduced-motion:reduce){.fkD,.fkN,.fkA,.fkH,.bar.taut,#sfxT.ink::after{animation:none}}
+#shelf .slot.rdy{translate:0 -3px;filter:drop-shadow(0 5px 1px rgba(21,17,13,.55))}#shelf .slot{transition:translate .14s ease-out}
 </style>
 </head>
 <body>
@@ -800,7 +809,7 @@ body.lo.tutL #tact{margin-top:34px}
 <image href="art/whl_rim.webp" x="-198.8" y="-198.8" width="397.6" height="397.6" pointer-events="none"></image>
 <g id="rot"></g>
 <g id="bimFrt" pointer-events="none"><image class="bn" href="art/bim_w3_neutral_front.webp" x="-307.2" y="-307.2" width="499.2" height="499.2"></image><image class="bl" href="art/bim_w3_open_front.webp" x="-307.2" y="-307.2" width="499.2" height="499.2"></image><image class="bs" href="art/bim_w3_sad_front.webp" x="-307.2" y="-307.2" width="499.2" height="499.2"></image></g>
-<g id="balls"></g>
+<g id="forkG" pointer-events="none"></g><g id="balls"></g><g id="forkH" pointer-events="none"></g>
 <text id="hubT" y="2" text-anchor="middle" dominant-baseline="central" style="font:900 30px 'DMW Head',Georgia,serif">×2</text>
 <text id="hubS" y="27" text-anchor="middle" style="font:700 11px 'DMW Text',sans-serif" fill="#5c5246"></text>
 </svg>
@@ -1135,7 +1144,7 @@ function chance(){const w=S.wid.map((_,i)=>wgt(i)),t=w.reduce((a,b)=>a+b,0);let 
 function markSeal(){rot.querySelectorAll('.sector').forEach(e=>{const i=+e.dataset.i;const hit=!S.mode&&isMatch(i,S.seal);e.classList.toggle('hit',hit);e.classList.toggle('reach',!S.mode&&S.phase==='idle'&&reach(i));e.classList.toggle('selp',!!S.mode&&S.sel.includes(i))});
  rot.querySelectorAll('.dot').forEach(e=>{e.style.display=!S.mode&&isMatch(+e.dataset.i,S.seal)?'':'none'});krugArc()}
 function drawDiam(){let h='';for(let k=0;k<8;k++){const a=k*45+22.5,c=pt(a,168),o=pt(a,174),i=pt(a,162),l=pt(a-2.6,168),r=pt(a+2.6,168);h+=`<path d="M${o} L${r} L${i} L${l} Z" fill="#efe5cf" stroke="var(--ink)" stroke-width="1.2"></path>`}$('diam').innerHTML=h}
-function setRot(){rot.setAttribute('transform',`rotate(${W.toFixed(2)})`);drawBalls()}
+function setRot(){rot.setAttribute('transform',`rotate(${W.toFixed(2)})`);drawBalls();if(FK.d||$('forkG').innerHTML||S.phase==='fork')forkFx()}
 let ballRad=[];const PR=104,TRACK=181;
 function drawBalls(){let h='';S.ballR.forEach((R,k)=>{const r=ballRad[k]||PR,p=pt(W+R,r);const rr=k?8:10;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${rr+5}" fill="${S.ball&&S.ball!=='bone'?BALLS[S.ball][2]:'var(--soul)'}" opacity="${S.ball&&S.ball!=='bone'?.9:.55}" filter="url(#glow)"></circle><image href="art/ball_${BALLIMG[S.ball||'bone']||'bone'}.webp" x="${(+p[0]-rr).toFixed(1)}" y="${(+p[1]-rr).toFixed(1)}" width="${2*rr}" height="${2*rr}"></image>`});ballsG.innerHTML=h}
 /* ---------- book ---------- */
@@ -1223,7 +1232,7 @@ function render(){if(GH)return;app.classList.toggle('thrown',S.phase!=='idle');i
  $('pips').innerHTML=Array.from({length:Math.max(S.lm||3,S.left)},(_,k)=>`<b class="${k<S.left?'on':''}"></b>`).join('');
  const lock=!!S.lockFirst;
  const sc=$('shiftChip');sc.textContent=lock?'сдвиг заперт':S.shift?'сдвиг есть'+(S.extra?' + запас':''):S.extra?'запасной сдвиг':'сдвига нет';sc.className='chip'+(S.shift||S.extra?'':' off')+(lock?' lock':'');
- renderShelf();$('build').innerHTML=(S.bet==='table'&&(S.coins||S.round)?`<span class="chip">${CN()}${S.coins}</span>`:'')+(S.cap>2?`<span class="chip">Три фишки</span>`:'')+(S.over?`<span class="chip" style="background:var(--ink);color:var(--paper)">перекрытие</span>`:'')+(S.bag?`<span class="chip">мешок ${S.bag.length}</span>`:'')+(S.ball&&S.ball!=='bone'?`<span class="chip">${BALLS[S.ball][0].toLowerCase()} шар${S.ballBroke?' (разбит)':''}${S.blk?' · +'+S.blk+' дальше':''}</span>`:'')+(S.gift?`<span class="chip">${GIFTS[S.gift][0]}</span>`:'')+(S.pacts||[]).map(r=>`<span class="chip" style="border-style:dashed">⚖ ${PACTS[r][0]}</span>`).join('')+(S.crack?`<span class="chip off">треснуло ${S.crack}</span>`:'')+(!S.net&&S.zeroV!=='base'?`<span class="chip" style="background:none">ноль: ${ZV[S.zeroV][0]}</span>`:'')+(S.dbl?`<span class="chip" style="background:var(--red);color:#fff">следующий ×2</span>`:'')+(S.bet==='table'&&S.cond&&S.cond!=='norm'?`<span class="chip" style="background:none">колокол: ${CONDS[S.cond][0].toLowerCase()}</span>`:'');
+ forkFx();renderShelf();$('build').innerHTML=(S.bet==='table'&&(S.coins||S.round)?`<span class="chip">${CN()}${S.coins}</span>`:'')+(S.cap>2?`<span class="chip">Три фишки</span>`:'')+(S.over?`<span class="chip" style="background:var(--ink);color:var(--paper)">перекрытие</span>`:'')+(S.bag?`<span class="chip">мешок ${S.bag.length}</span>`:'')+(S.ball&&S.ball!=='bone'?`<span class="chip">${BALLS[S.ball][0].toLowerCase()} шар${S.ballBroke?' (разбит)':''}${S.blk?' · +'+S.blk+' дальше':''}</span>`:'')+(S.gift?`<span class="chip">${GIFTS[S.gift][0]}</span>`:'')+(S.pacts||[]).map(r=>`<span class="chip" style="border-style:dashed">⚖ ${PACTS[r][0]}</span>`).join('')+(S.crack?`<span class="chip off">треснуло ${S.crack}</span>`:'')+(!S.net&&S.zeroV!=='base'?`<span class="chip" style="background:none">ноль: ${ZV[S.zeroV][0]}</span>`:'')+(S.dbl?`<span class="chip" style="background:var(--red);color:#fff">следующий ×2</span>`:'')+(S.bet==='table'&&S.cond&&S.cond!=='norm'?`<span class="chip" style="background:none">колокол: ${CONDS[S.cond][0].toLowerCase()}</span>`:'');
  $('sR').setAttribute('aria-pressed',S.seal==='R');$('sB').setAttribute('aria-pressed',S.seal==='B');
  const num=typeof S.seal==='number';$('sN').setAttribute('aria-pressed',num);$('sN').innerHTML=num?`Число ${S.seal}<br>×${has('rezets')?10:6}`:'Число ×6<br>тап по сектору';
  let mult=S.seal==='R'||S.seal==='B'?(has('kinovar')?3:2):(has('rezets')?10:6);if(S.seal==='T'){mult=1;for(let p=0;p<16;p++)mult=Math.max(mult,tMult(p).m)}
@@ -1339,10 +1348,24 @@ function landedAt(pos){
   if(b.r.total===0&&!S.net)hint(`Ставки на ${S.nums[b.pos[b.i]]} нет, но число соберёт расклад. Можно пожертвовать очками запуска ради множителя раунда.`);else if(!S.forkSeen){S.forkSeen=true;hint(`Сдвинуть на ${S.nums[b.pos[b.i]]} и получить ${b.r.total}?${S.cond==='stingy'?' Колокол скупой: сдвинутый шар приносит половину.':''} Новый сдвиг дают только за промах.`)}
   $('calc').textContent=keep.souls.map(expr).join(' + ');render()}
  else record(pos,false)}
+/* выбор сдвига: лишние сектора гаснут, от шара к соседям две дуги, рука Бима наготове. d: щёлкнула в эту сторону */
+const FK={d:0,t:0};
+function forkFx(){const g=$('forkG'),hh=$('forkH');if(!g||!g.setAttribute)return;const f=S.fork;if(!(S.phase==='fork'||FK.d)||!f){if(g.innerHTML){g.innerHTML='';hh.innerHTML=''}return}
+ const L=lay(),j=f.best.i,c=f.pos[j],nb=[(c+15)%16,(c+1)%16],on=new Set([c,...nb]),seg=i=>{const a=pt(L.a0[i],158),b=pt(L.a1[i],158),d=pt(L.a1[i],58),e=pt(L.a0[i],58);return`M${a} A158 158 0 0 1 ${b} L${d} A58 58 0 0 0 ${e} Z`};
+ let dk='';for(let i=0;i<16;i++)if(!on.has(i))dk+=seg(i);
+ const R=S.ballR[j],arc=d=>{const a=R+d*7,z=R+d*18,m=pt(a,PR+19),e=pt(z,PR+15),h1=pt(z-d*5,PR+21),h2=pt(z-d*4,PR+7);return`M${m} A${PR+19} ${PR+19} 0 0 ${d>0?1:0} ${e}M${h1}L${e}L${h2}`},P=arc(-1)+arc(1);
+ g.innerHTML=`<g transform="rotate(${W.toFixed(2)})"><path d="${dk}" fill="#15110d" class="fkD"></path>${nb.map(i=>`<path d="${seg(i)}" fill="#fff" fill-opacity=".16" stroke="#f4efe4" stroke-width="4" class="fkN"></path>`).join('')}<path d="${P}" class="fkA" fill="none" stroke="#15110d" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="${P}" class="fkA" fill="none" stroke="#f4efe4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></g>`;
+ /* палец в 17 единицах от шара, кисть идёт снаружи колеса */
+ const q=pt(W+R,PR+17);hh.innerHTML=`<g transform="translate(${q[0]} ${q[1]}) rotate(${(W+R+90).toFixed(1)})"><g class="fkH" style="--d:${FK.d}"${FK.d?' data-f="1"':''}><image href="art/bim_point.webp" x="-92" y="-3.8" width="94" height="46.4"></image></g></g>`}
 function doShift(f){
- S.phase='record';render();SND.shift();buzz([8,190,18]);
+ const sv=S.left===0&&S.fork&&proj(S.fork.pos,S.fork.keep.total)<goal(DEBTS[S.round][1])&&S.fork.keep.total===0&&f.best.pj>=goal(DEBTS[S.round][1]);
+ S.phase='record';FK.d=still()?0:f.best.d;render();if(!FK.d){fly(f,sv);return}buzz(8);sfxIn(60,'ui_tap');setTimeout(()=>{FK.d=0;forkFx();fly(f,sv)},tempoT(90))}
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* sv: сдвиг на последнем броске превратил промах в победу. Замираем, потом Бим хохочет */
+function fly(f,sv){
+ SND.shift();buzz([8,190,18]);
  const j=f.best.i,from=S.ballR[j],to=from+f.best.d*22.5,t0=performance.now(),T=tempoT(190);
- (function mv(n){const t=Math.min(1,(n-t0)/T);S.ballR[j]=from+(to-from)*eo3(t);ballRad[j]=PR+Math.sin(t*Math.PI)*14;setRot();if(t<1)requestAnimationFrame(mv);else{SND.land();record(f.best.pos,true)}})(t0)}
+ (function mv(n){const t=Math.min(1,(n-t0)/T);S.ballR[j]=from+(to-from)*eo3(t);ballRad[j]=PR+Math.sin(t*Math.PI)*14;setRot();if(t<1)requestAnimationFrame(mv);else{SND.land();if(sv){hubS('');buzz([10,280,40]);setTimeout(()=>{bimHa(900);bimMove('jump');SX.laugh=-9;bimLaugh(0);record(f.best.pos,true)},tempoT(300))}else record(f.best.pos,true)}})(t0)}
 /* ---------- record & scoring show ---------- */
 function record(pos,used){
  S.omenX=null;S.pw=null;S.pmk=null;S.phase='record';S.stPend=1;if(used){if(S.shift)S.shift=false;else S.extra=0}S.lastPos=pos;S.lastSeal=S.seal;render();
@@ -1401,7 +1424,9 @@ function shelfEval(k,c,sh,i){switch(k){
  case'ponom':return c.main&&ponN()?{b:PONB*ponN()}:null;
  case'kadilo':return c.xFired?{x:1.5}:null}return null}
 function shelfTag(k){return k==='vroz'?'×'+vrX():k==='bhand'?'×'+fxFmt(S.bh||1.2):k==='plak'?'+'+4*(S.rotN||0):k==='kopilka'?'+'+Math.min(20,S.coins||0):k==='ponom'?'+'+PONB*(S.round||0):''}
-function renderShelf(){const el=$('shelf');if(!el)return;if(!el.dataset.on){el.dataset.on=1;el.onclick=e=>{const sl=e.target.closest&&e.target.closest('.slot[data-k]');if(!sl)return;if(S.phase!=='idle'){hint('Переставлять вещи можно между бросками.');return}const k=sl.dataset.k;if(!S.shSel){S.shSel=k;hint('Нажми на другую вещь, чтобы поменять их местами. Вещи срабатывают слева направо.')}else if(S.shSel===k){S.shSel=null;hint('')}else{const a=S.relics.indexOf(S.shSel),b=S.relics.indexOf(k);if(a>=0&&b>=0){S.relics[a]=k;S.relics[b]=S.shSel}S.shSel=null;SND.seal();buzz(10);hint('Поменял местами.')}renderShelf()}}const sh=shelfOf(),ru=ruleOf();let h='<div class="slots">';for(let i=0;i<SHELFN;i++){const k=sh[i];h+=k?`<span class="slot${S.shSel===k?' sel':''}" data-k="${k}" title="${RELICS[k][0]}">${relIn(k)}${shelfTag(k)?`<em${k==='ponom'&&ponOff()?' class="off"':''}>${shelfTag(k)}</em>`:''}</span>`:'<span class="slot empty"></span>'}h+='</div>';if(ru.length)h+=`<div class="rules">${ru.map(k=>`<span class="rb" title="${RELICS[k][0]}"><span class="rbi">${relIn(k)}</span>${RELICS[k][0]}</span>`).join('')}</div>`;el.innerHTML=h}
+/* считаем, как бросок посчитает: S.left уже на один меньше. Приподнято то, что сработает в каждой накрытой клетке */
+function shelfRdy(){if(!S.net||S.over||S.phase!=='idle'||!S.chips.length||!shelfOf().length)return new Set();const l=S.left;let o=null;S.left=l-1;try{for(let q=0;q<16;q++){if(!isMatch(q,'T'))continue;const k=new Set((soul(q,'T',true).tr||[]).map(e=>e.k).filter(Boolean));o=o?new Set([...o].filter(x=>k.has(x))):k}}finally{S.left=l}return o||new Set()}
+function renderShelf(){const el=$('shelf');if(!el)return;if(!el.dataset.on){el.dataset.on=1;el.onclick=e=>{const sl=e.target.closest&&e.target.closest('.slot[data-k]');if(!sl)return;if(S.phase!=='idle'){hint('Переставлять вещи можно между бросками.');return}const k=sl.dataset.k;if(!S.shSel){S.shSel=k;hint('Нажми на другую вещь, чтобы поменять их местами. Вещи срабатывают слева направо.')}else if(S.shSel===k){S.shSel=null;hint('')}else{const a=S.relics.indexOf(S.shSel),b=S.relics.indexOf(k);if(a>=0&&b>=0){S.relics[a]=k;S.relics[b]=S.shSel}S.shSel=null;SND.seal();buzz(10);hint('Поменял местами.')}renderShelf()}}const sh=shelfOf(),ru=ruleOf(),rd=shelfRdy();let h='<div class="slots">';for(let i=0;i<SHELFN;i++){const k=sh[i];h+=k?`<span class="slot${S.shSel===k?' sel':''}${rd.has(k)?' rdy':''}" data-k="${k}" title="${RELICS[k][0]}">${relIn(k)}${shelfTag(k)?`<em${k==='ponom'&&ponOff()?' class="off"':''}>${shelfTag(k)}</em>`:''}</span>`:'<span class="slot empty"></span>'}h+='</div>';if(ru.length)h+=`<div class="rules">${ru.map(k=>`<span class="rb" title="${RELICS[k][0]}"><span class="rbi">${relIn(k)}</span>${RELICS[k][0]}</span>`).join('')}</div>`;el.innerHTML=h}
 function gainRel(r,back,refund){if(SHELF.includes(r)&&shelfOf().length>=SHELFN){S.pendRel={r,back,refund:refund||0};openSheet('shelf');return false}S.relics.push(r);return true}
 function hubT(v,dim){const e=$('hubT');e.textContent=v;if(e.style){e.style.opacity=dim?'.45':'';const n=String(v).length;e.style.fontSize=n>7?'19px':n>5?'23px':n>4?'26px':'30px'}}
 function hubS(v){$('hubS').textContent=v}
@@ -1418,6 +1443,7 @@ function scoreFx(r,total,post,tg,done){
  el.onclick=()=>{if(TUT.cur==='math'){tutOk();return}FX.skip=true};let step=0,hi=0,xi=0;/* hi: одна лестница высоты на синее, красное и ×; xi: номер × в броске */
  const gapf=()=>Math.max(45,(nSteps>14?120:170)-step*12);
  const wait=ms=>new Promise(res=>{if(FX.skip)return res();setTimeout(res,tempoT(ms))});
+ const pw=pwr(total,tg),bst=total>S.best&&!!S.st&&S.st.throws>=3;/* сила одного броска к цели и рекорд забега, с третьего броска */
  const fl=(e,v)=>e.style.setProperty('--f',Math.min(1.5,.3+Math.log10(1+Math.abs(v))*.4));
  const set=(e,v,heavy)=>{e.textContent=fxFmt(v);fl(e,v);if(FX.skip)return;const c=heavy?'heavy':'bump';e.classList.remove('bump','heavy');void e.offsetWidth;e.classList.add(c)};
  const ping=red=>{if(!FX.skip){const up=Math.min(hi,14);if(!sfx(red?'score_red':'score_blue',{rate:dor(up),g:1-.015*up}))tone(392*Math.pow(1.059,Math.min(step,30)),.09,'triangle',.13);buzz(5)}step++;hi++};
@@ -1434,11 +1460,17 @@ function scoreFx(r,total,post,tg,done){
     const slot=e.k?document.querySelector('#shelf .slot[data-k="'+e.k+'"]'):null;if(slot&&!FX.skip){slot.classList.add('fire');setTimeout(()=>slot.classList.remove('fire'),tempoT(260))}if(e.b!==undefined){L.textContent=e.l+' +'+e.b;await fly('+'+e.b,'b',P,slot);pv+=e.b;set(P,pv);ping()}else if(e.a!==undefined){if(!e.a)continue;L.textContent=(e.id!==undefined?chipLbl(e.id)+(e.l?' '+e.l:''):e.l)+' +'+e.a;await fly('+'+e.a,'r',M,slot);mv+=e.a;set(M,mv);ping(1);if(!FX.skip){if(e.l&&e.l.startsWith('Душа'))sfx('soul_catch');else if(e.id!==undefined&&linked)sfx('thread_link',{min:150})}}
     else{L.textContent=(e.l||chipLbl(e.id))+' ×'+fxFmt(e.x);if(slot)await fly('×'+fxFmt(e.x),'r',M,slot);await wait(gapf()*.5+60);mv*=e.x;set(M,mv,true);if(!FX.skip){boom();buzz([14,40,14])}fxShake(3+step*.25);step++}
     await wait(gapf())}
-   if(tch&&s.tr&&s.tr.length){L.textContent='';await tell(1,pv,mv);await tell(2,pv,mv,s.total);mathEnd();tch=false}L.textContent='';el.classList.add('meet');await wait(240);grand+=s.total;T.textContent=fxFmt(s.total);T.className='pop';if(!sfx('score_total',{g:FX.skip?.6:1})&&!FX.skip){tone(196,.25,'sine',.3);noise(.08,400,1,.4)}fxShake(5+step*.2);await wait(520)}
+   if(tch&&s.tr&&s.tr.length){L.textContent='';await tell(1,pv,mv);await tell(2,pv,mv,s.total);mathEnd();tch=false}if(pw===2&&!post.length&&!FX.skip)el.classList.add('p2');L.textContent='';el.classList.add('meet');await wait(240);grand+=s.total;T.textContent=fxFmt(s.total);T.className='pop';if(!FX.skip&&!post.length)pwLow(pw);if(!sfx('score_total',{g:FX.skip?.6:pw===1?1.15:1})&&!FX.skip){tone(196,.25,'sine',.3);noise(.08,400,1,.4)}fxShake(5+step*.2);await wait(520)}
   for(const p of post){L.textContent=p.txt;T.textContent=fxFmt(p.show);T.classList.remove('pop');void T.offsetWidth;T.classList.add('pop');if(!FX.skip){boom();const pt=String(p.txt);if(pt.includes('стеклянный'))sfx('ball_glass_break');if(pt.includes('кровавый'))sfx('ball_blood_hit')}fxShake(6);await wait(420)}
-  if(r.souls.length>1||post.length){L.textContent='Итог броска';T.textContent=fxFmt(total)}
-  if(total>0&&S.score<goal(tg)&&S.score+total>=goal(tg)){T.classList.add('fire');L.textContent='Уровень пройден!';if(!FX.skip&&!sfx('score_goal')){tone(1046,.3,'sine',.15);noise(.25,900,.7,.35)}fxShake(8);await wait(700)}else await wait(total?380:120);
-  el.className='';FX.skip=false;hubT(total);hubS('');done()})()}
+  if(r.souls.length>1||post.length){L.textContent='Итог броска';T.textContent=fxFmt(total);if(!FX.skip)pwLow(pw)}if(bst&&!FX.skip){L.textContent='Лучший бросок';sfx('bell_small',{g:.45,rate:1.5})}
+  if(total>0&&S.score<goal(tg)&&S.score+total>=goal(tg)){T.classList.add('fire');L.textContent=bst?'Лучший бросок!':'Уровень пройден!';if(!FX.skip)pwHigh(pw);if(!FX.skip&&!sfx('score_goal')){tone(1046,.3,'sine',.15);noise(.25,900,.7,.35)}fxShake(8);await wait(700)}else await wait(total?380:120);
+  el.className='';T.className='';FX.skip=false;hubT(total);hubS('');done()})()}
+/* сила броска: очки одного броска к цели уровня. 0 обычный, 1 от четверти, 2 от половины, 3 от цели, 4 от двух целей, 5 от пяти. Игроку меру не показываем */
+const pwr=(t,tg)=>{const k=t/Math.max(1,goal(tg));return k<.25?0:k<.5?1:k<1?2:k<2?3:k<5?4:5};
+function pwLow(k){const T=$('sfxT');if(k===1)T.classList.add('p1');if(k===2){T.classList.add('p1');$('sfx').classList.add('p2');bimFace('open');FACE.t.push(setTimeout(()=>bimFace(''),tempoT(900)))}}
+/* сильная реакция вместо обычной: верёвка цели натянулась; дальше удар колокола и клякса; дальше ещё и лучи за колесом */
+function pwHigh(k){if(k<3)return;const b=$('barI').parentNode,T=$('sfxT');b.classList.remove('taut');void b.offsetWidth;b.classList.add('taut');setTimeout(()=>b.classList.remove('taut'),700);sfx('rope_pull',{g:.6});if(k<4)return;
+ T.classList.add('ink');if(S.belR!==S.round+1){S.belR=S.round+1;sfx('bell_big')}if(k<5||still())return;const w=$('wheelBox'),i=document.createElement('img');i.src=AR('fx_light_rays');i.alt='';i.className='pwRay';w.prepend(i);setTimeout(()=>i.remove(),tempoT(760))}
 /* Бим смеётся не чаще раза в три броска */
 function bimLaugh(ms){SX.bim=TUTNOW()+ms+1500;const n=S.log?S.log.length:0;if(n-SX.laugh<3&&n>=SX.laugh)return;SX.laugh=n;sfxIn(ms,'bim_laugh')}
 function countUp(a,b,tg){const t0=performance.now(),T=tempoT(380);(function f(n){const t=Math.min(1,(n-t0)/T),v=Math.round(a+(b-a)*eo3(t));$('debt').innerHTML=`${v} <small>/ ${tg}</small>`;$('barI').style.width=Math.min(100,v/tg*100)+'%';if(t<1)requestAnimationFrame(f)})(t0)}
