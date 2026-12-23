@@ -1704,7 +1704,7 @@ function talkScan(){if(!card||!card.querySelector)return;const el=card.querySele
 /* ---------- реликвии раньше (D-044): стартовая на выбор и «монеты или реликвия» после малого колокола ---------- */
 function takeSrel(x){S.srelDone=1;S.srel=null;SND.stamp();buzz(14);if(!gainRel(x,'start'))return;if(x==='pesok'&&!(S.st&&S.st.throws)){S.left++;S.lm=S.left;render()}closeSheet();if(S.draw&&!S.draw.length)openSheet('draw')}
 let TAKEG=null;
-const EARLYXR=['vroz','vzdoh','mogila','nadgr','pomin','bhand','kadilo','voron'];
+const EARLYXR=['vzdoh','mogila','nadgr','pomin','bhand','kadilo','voron'];
 /* первый забег новичка (D-087): только вещи, чьё описание понятно без нити, полки и Мертвеца. EZ0 для самой первой: ещё без множителя и монет.
    ez(список, сколько нужно): если простых не хватает, остаётся весь список */
 const EZ0=['girya','luna','klyk','pesok','ponom','svecha','palach'],EZ=EZ0.concat('kinovar','rezets','zaveshch','kopilka','nadgr','pomin','vzdoh','mogila');
